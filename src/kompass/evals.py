@@ -24,7 +24,11 @@ from pathlib import Path
 import yaml
 
 GOLDEN = Path(__file__).resolve().parents[2] / "evals" / "golden.yaml"
-JUDGE_MODEL = os.environ.get("KOMPASS_JUDGE_MODEL", "llama3.3-70b")
+# Tried in order; the first model served in the account's region (and its cross-region
+# setting, AWS_EU here) is the judge, and the result records which one it was.
+JUDGE_MODELS = [m for m in os.environ.get(
+    "KOMPASS_JUDGE_MODELS", "claude-sonnet-4-5,claude-4-sonnet,mistral-large2,llama3.1-70b").split(",") if m]
+_judge_model: list[str] = []
 
 RESULTS_DDL = """
 CREATE TABLE IF NOT EXISTS KOMPASS_DB.OPS.EVAL_RESULTS (
@@ -147,12 +151,21 @@ def judge(conn, question: str, answer: str, evidence: list[str]) -> tuple[float,
         "Reply with JSON only: {\"score\": <0..1>, \"reason\": \"<one sentence>\"}.\n"
         f"QUESTION: {question}\nANSWER: {answer}\nEVIDENCE:\n" + "\n".join(f"- {e}" for e in evidence[:10])
     )
-    rows = q(conn, "SELECT AI_COMPLETE(%s, %s) AS r", (JUDGE_MODEL, prompt))
-    raw = rows[0]["R"] or ""
+    raw, last_error = None, ""
+    for model in (_judge_model or JUDGE_MODELS):
+        try:
+            raw = q(conn, "SELECT AI_COMPLETE(%s, %s) AS r", (model, prompt))[0]["R"] or ""
+            if not _judge_model:
+                _judge_model.append(model)
+            break
+        except Exception as exc:
+            last_error = str(exc).splitlines()[0][:200]
+    if raw is None:
+        return 0.0, f"no judge model available: {last_error}"
     m = re.search(r"\{.*\}", raw, re.S)
     try:
         data = json.loads(m.group(0)) if m else {}
-        return float(data.get("score", 0)), str(data.get("reason", ""))[:300]
+        return float(data.get("score", 0)), f"[{_judge_model[0]}] " + str(data.get("reason", ""))[:300]
     except (ValueError, TypeError):
         return 0.0, f"unparseable judge output: {raw[:200]}"
 
