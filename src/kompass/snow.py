@@ -16,6 +16,7 @@ def settings() -> dict:
     return {
         "account": os.environ["SNOWFLAKE_ACCOUNT"],
         "user": os.environ["SNOWFLAKE_USER"],
+        "authenticator": "SNOWFLAKE_JWT",
         "private_key_file": os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"],
         "private_key_file_pwd": os.environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE") or None,
         "role": os.environ.get("SNOWFLAKE_ROLE", "KOMPASS_DEPLOYER"),
