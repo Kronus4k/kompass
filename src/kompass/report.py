@@ -61,6 +61,24 @@ REPORTS = {
                ROUND(100 * SUM(IFF(has_complaint, sample_weight, 0)) / NULLIF(SUM(sample_weight), 0), 2) AS complaint_rate_pct,
                ROUND(AVG(review_score), 2) AS avg_score
         FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE is_enriched GROUP BY 1""",
+    # AI spend this month (all users) and today by user, against the Slussen AI quota (D1.24).
+    "ai_month": """
+        SELECT service_type, ROUND(SUM(credits_billed), 3) AS credits_billed_month
+        FROM SNOWFLAKE.ACCOUNT_USAGE.METERING_DAILY_HISTORY
+        WHERE usage_date >= DATE_TRUNC('month', CURRENT_DATE()) AND service_type ILIKE '%AI%'
+        GROUP BY 1 ORDER BY 2 DESC""",
+    "ai_today_by_user": """
+        SELECT u.name AS user_name, ROUND(SUM(h.token_credits), 3) AS ai_function_credits_today
+        FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY h
+        LEFT JOIN SNOWFLAKE.ACCOUNT_USAGE.USERS u ON u.user_id = h.user_id
+        WHERE h.usage_time >= DATE_TRUNC('day', CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP()))::TIMESTAMP_NTZ
+        GROUP BY 1 ORDER BY 2 DESC""",
+    "ai_month_by_user": """
+        SELECT u.name AS user_name, ROUND(SUM(h.token_credits), 3) AS ai_function_credits_month
+        FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY h
+        LEFT JOIN SNOWFLAKE.ACCOUNT_USAGE.USERS u ON u.user_id = h.user_id
+        WHERE h.usage_time >= DATE_TRUNC('month', CURRENT_DATE())
+        GROUP BY 1 ORDER BY 2 DESC""",
     "objects": """
         SELECT table_schema, table_name, table_type, row_count
         FROM KOMPASS_DB.INFORMATION_SCHEMA.TABLES
