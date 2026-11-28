@@ -71,7 +71,7 @@ jobs:
             plan)   python -m kompass.deploy --dry-run ;;
             deploy) python -m kompass.deploy ;;
             evals)  python -m kompass.evals ;;
-            evals:*) python -m kompass.evals --only "${TASK#evals:}" ;;
+            evals:*) KOMPASS_EVAL_VERBOSE=1 python -m kompass.evals --only "${TASK#evals:}" ;;
             report:*) python -m kompass.report $(echo "${TASK#report:}" | tr ',' ' ') ;;
             *) echo "unknown task $TASK"; exit 1 ;;
           esac

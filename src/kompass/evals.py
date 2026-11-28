@@ -183,7 +183,7 @@ def run_grounded(conns, case) -> Result:
     ok = has_quote and score >= case.get("min_score", 0.7)
     return Result(case["id"], "grounded", ok, score, out["latency_s"],
                   {"has_quote": has_quote, "judge": reason, "evidence_count": len(evidence),
-                   "tool_results_sample": json.dumps(out["tool_results"])[:1200],
+                   "tool_results_sample": json.dumps(out["tool_results"])[:6000],
                    "answer": out["text"][:1500], "error": out["error"]})
 
 
@@ -250,7 +250,8 @@ def main(argv: list[str]) -> int:
                 except Exception as exc:  # a broken case fails, the run goes on
                     res = Result(case["id"], case["kind"], False, 0.0, None, {"exception": str(exc)[:500]})
                 results.append(res)
-                print(f"{'PASS' if res.passed else 'FAIL'}  {res.case_id}  {json.dumps(res.details)[:400]}")
+                width = 20000 if os.environ.get("KOMPASS_EVAL_VERBOSE") else 400
+                print(f"{'PASS' if res.passed else 'FAIL'}  {res.case_id}  {json.dumps(res.details)[:width]}")
         finally:
             for cm in extra.values():
                 cm.__exit__(None, None, None)
