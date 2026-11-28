@@ -2,7 +2,7 @@
 -- Kompass only reads Slussen (ECOM_DB Bronze and Gold); everything it builds lives in KOMPASS_DB,
 -- so Slussen's objects and results stay untouched, and rollback is DROP DATABASE KOMPASS_DB.
 -- Analysts get nothing in KOMPASS_DB until RAP_MARKET is attached to its tables (PLATFORM_ADMIN).
--- Runs as: USERADMIN, SYSADMIN, SECURITYADMIN, PLATFORM_ADMIN. Run with Run All. Rerun: safe.
+-- Runs as: USERADMIN, SYSADMIN, SECURITYADMIN, ACCOUNTADMIN, PLATFORM_ADMIN. Run with Run All. Rerun: safe.
 -- Public key: generate with scripts\bootstrap\01_keypair.cmd, then run
 --   ALTER USER SVC_KOMPASS SET RSA_PUBLIC_KEY = '<key without header lines>' as USERADMIN
 --   and compare DESC USER's RSA_PUBLIC_KEY_FP with the fingerprint the script prints.
@@ -47,6 +47,11 @@ GRANT ROLE CORTEX_USER_ROLE TO ROLE KOMPASS_DEPLOYER;
 -- Evals switch to these roles (USE ROLE) to prove market isolation.
 GRANT ROLE ANALYST_NORTE TO USER SVC_KOMPASS;
 GRANT ROLE ANALYST_SUDESTE TO USER SVC_KOMPASS;
+
+-- Read-only account usage (AI credits per query, metering): the cost gate before the full
+-- enrichment run and the monitoring views read these. Only ACCOUNTADMIN can grant it.
+USE ROLE ACCOUNTADMIN;
+GRANT DATABASE ROLE SNOWFLAKE.USAGE_VIEWER TO ROLE KOMPASS_DEPLOYER;
 
 -- RAP_MARKET hides every Gold row from a role that is not in MARKET_ACCESS.
 USE ROLE PLATFORM_ADMIN;
