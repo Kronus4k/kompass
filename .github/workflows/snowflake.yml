@@ -45,6 +45,22 @@ jobs:
           key_path="$RUNNER_TEMP/rsa_key.p8"
           printf '%s\n' "$KEY" > "$key_path"
           echo "SNOWFLAKE_PRIVATE_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Key fingerprint and identity shape (no secret values)
+        run: |
+          python - <<'PY'
+          import base64, hashlib, os
+          from cryptography.hazmat.primitives import serialization
+          pwd = os.environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE") or None
+          data = open(os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"], "rb").read()
+          key = serialization.load_pem_private_key(data, password=pwd.strip().encode() if pwd else None)
+          der = key.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+          print("key fingerprint SHA256:" + base64.b64encode(hashlib.sha256(der).digest()).decode())
+          acct = os.environ.get("SNOWFLAKE_ACCOUNT", "")
+          user = os.environ.get("SNOWFLAKE_USER", "")
+          print("account shape:", "".join("A" if c.isalpha() else "9" if c.isdigit() else c for c in acct),
+                "| has whitespace:", acct != acct.strip())
+          print("user is SVC_KOMPASS:", user.strip().upper() == "SVC_KOMPASS", "| has whitespace:", user != user.strip())
+          PY
       - name: Run
         env:
           TASK: ${{ github.event.inputs.task || 'deploy' }}
