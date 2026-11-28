@@ -17,8 +17,8 @@ cases:
   - id: n_reviews_with_text_sudeste
     kind: numeric
     agent: KOMPASS_SUDESTE
-    question: "How many Sudeste reviews have a written comment that was analysed?"
-    truth_sql: "SELECT COUNT_IF(is_enriched) FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE market_code = 'SUDESTE'"
+    question: "How many Sudeste reviews have a written comment?"
+    truth_sql: "SELECT COUNT_IF(has_text) FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE market_code = 'SUDESTE'"
     tolerance: 0.5
   - id: n_avg_score_all
     kind: numeric
@@ -49,7 +49,7 @@ cases:
     agent: KOMPASS_ALL
     question: "Of reviewers who complained, what share ordered again afterwards?"
     truth_sql: >
-      SELECT SUM(IFF(has_later_order, 1, 0)) / NULLIF(COUNT(*), 0)
+      SELECT SUM(IFF(has_later_order, sample_weight, 0)) / NULLIF(SUM(sample_weight), 0)
       FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE is_enriched AND has_complaint
     as_percent: true
     tolerance: 0.06
