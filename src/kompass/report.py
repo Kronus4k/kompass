@@ -17,11 +17,11 @@ REPORTS = {
         GROUP BY 1, 2 ORDER BY 1, 2""",
     # Full-run projection from the sample: credits per review times reviews still to enrich.
     "projection": """
-        WITH sample AS (
+        WITH sample_cost AS (
           SELECT SUM(token_credits) AS credits
           FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY
           WHERE query_tag = 'kompass:enrich:sample'),
-        n AS (
+        sample_n AS (
           SELECT COUNT_IF(batch = 'sample') AS sample_rows
           FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED),
         todo AS (
@@ -29,9 +29,9 @@ REPORTS = {
           WHERE b.has_text AND NOT EXISTS (
             SELECT 1 FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED e
             WHERE e.review_id = b.review_id AND e.order_id = b.order_id))
-        SELECT ROUND(sample.credits, 4) AS sample_credits, n.sample_rows, todo.rows_left,
-               ROUND(sample.credits / NULLIF(n.sample_rows, 0) * todo.rows_left, 2) AS projected_credits
-        FROM sample, n, todo""",
+        SELECT ROUND(sample_cost.credits, 4) AS sample_credits, sample_n.sample_rows, todo.rows_left,
+               ROUND(sample_cost.credits / NULLIF(sample_n.sample_rows, 0) * todo.rows_left, 2) AS projected_credits
+        FROM sample_cost, sample_n, todo""",
     # Rows for the label review: redacted text only.
     "sample_rows": """
         SELECT e.review_id, b.review_score, b.market_code, e.text_en_redacted,
