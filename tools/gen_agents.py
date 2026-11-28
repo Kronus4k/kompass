@@ -60,7 +60,6 @@ def agent_sql(agent: str, markets: list[str], scope: str, warehouse: str) -> str
         specs.append(s)
         resources.append(r)
     return f"""CREATE OR REPLACE AGENT KOMPASS_DB.SERVE.{agent}
-  COPY GRANTS
   COMMENT = 'Kompass: why customers complain and whether they come back, {scope}'
   FROM SPECIFICATION
   $$
