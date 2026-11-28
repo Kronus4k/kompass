@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "smoke, plan, deploy, or report:<name>[,<name>]"
+        description: "smoke, plan, deploy, evals, evals:<id>[,<id>], or report:<name>[,<name>]"
         required: true
         default: smoke
 
@@ -65,11 +65,13 @@ jobs:
         env:
           TASK: ${{ github.event.inputs.task || 'deploy' }}
         run: |
-          [[ "$TASK" =~ ^(smoke|plan|deploy|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
+          [[ "$TASK" =~ ^(smoke|plan|deploy|evals|evals:[a-z0-9_,]+|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
           case "$TASK" in
             smoke)  python -m kompass.smoke ;;
             plan)   python -m kompass.deploy --dry-run ;;
             deploy) python -m kompass.deploy ;;
+            evals)  python -m kompass.evals ;;
+            evals:*) python -m kompass.evals --only "${TASK#evals:}" ;;
             report:*) python -m kompass.report $(echo "${TASK#report:}" | tr ',' ' ') ;;
             *) echo "unknown task $TASK"; exit 1 ;;
           esac
