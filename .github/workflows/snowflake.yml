@@ -1,6 +1,7 @@
 name: Snowflake
 
 # smoke: read-only checks (role, region, features, Slussen reads). deploy: apply snowflake/deploy.
+# report:<name>: read-only reports from src/kompass/report.py.
 # Deploy runs on every push to main that touches snowflake/deploy, and on demand.
 on:
   push:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "smoke, deploy or plan"
+        description: "smoke, plan, deploy, or report:<name>[,<name>]"
         required: true
         default: smoke
 
@@ -28,7 +29,6 @@ jobs:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
       SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
-      SNOWFLAKE_PRIVATE_KEY_PATH: ${{ runner.temp }}/rsa_key.p8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,15 +42,35 @@ jobs:
           KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
         run: |
           umask 077
-          printf '%s\n' "$KEY" > "$SNOWFLAKE_PRIVATE_KEY_PATH"
+          key_path="$RUNNER_TEMP/rsa_key.p8"
+          printf '%s\n' "$KEY" > "$key_path"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Key fingerprint and identity shape (no secret values)
+        run: |
+          python - <<'PY'
+          import base64, hashlib, os
+          from cryptography.hazmat.primitives import serialization
+          pwd = os.environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE") or None
+          data = open(os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"], "rb").read()
+          key = serialization.load_pem_private_key(data, password=pwd.strip().encode() if pwd else None)
+          der = key.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+          print("key fingerprint SHA256:" + base64.b64encode(hashlib.sha256(der).digest()).decode())
+          acct = os.environ.get("SNOWFLAKE_ACCOUNT", "")
+          user = os.environ.get("SNOWFLAKE_USER", "")
+          print("account shape:", "".join("A" if c.isalpha() else "9" if c.isdigit() else c for c in acct),
+                "| has whitespace:", acct != acct.strip())
+          print("user is SVC_KOMPASS:", user.strip().upper() == "SVC_KOMPASS", "| has whitespace:", user != user.strip())
+          PY
       - name: Run
         env:
           TASK: ${{ github.event.inputs.task || 'deploy' }}
         run: |
+          [[ "$TASK" =~ ^(smoke|plan|deploy|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
           case "$TASK" in
             smoke)  python -m kompass.smoke ;;
             plan)   python -m kompass.deploy --dry-run ;;
             deploy) python -m kompass.deploy ;;
+            report:*) python -m kompass.report $(echo "${TASK#report:}" | tr ',' ' ') ;;
             *) echo "unknown task $TASK"; exit 1 ;;
           esac
       - name: Remove the key

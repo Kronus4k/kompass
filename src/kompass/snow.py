@@ -16,8 +16,10 @@ def settings() -> dict:
     return {
         "account": os.environ["SNOWFLAKE_ACCOUNT"],
         "user": os.environ["SNOWFLAKE_USER"],
+        "authenticator": "SNOWFLAKE_JWT",
         "private_key_file": os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"],
-        "private_key_file_pwd": os.environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE") or None,
+        # passphrase.txt ends with a newline; a copied secret often keeps it.
+        "private_key_file_pwd": (os.environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE") or "").strip() or None,
         "role": os.environ.get("SNOWFLAKE_ROLE", "KOMPASS_DEPLOYER"),
         "warehouse": os.environ.get("SNOWFLAKE_WAREHOUSE", "TRANSFORM_WH"),
         "session_parameters": {"QUERY_TAG": "kompass"},
