@@ -40,6 +40,27 @@ REPORTS = {
         JOIN KOMPASS_DB.REVIEWS.REVIEWS_BASE b USING (review_id, order_id)
         WHERE e.batch = 'sample'
         ORDER BY HASH(e.review_id, 'review') LIMIT 60""",
+    # Headline findings for the README, from the same weighted definitions as SV_REVIEWS.
+    "headline_markets": """
+        SELECT market_code, SUM(IFF(is_enriched, 1, 0)) AS analysed,
+               ROUND(100 * SUM(IFF(has_complaint, sample_weight, 0)) / NULLIF(SUM(IFF(is_enriched, sample_weight, 0)), 0), 2) AS complaint_rate_pct,
+               ROUND(100 * SUM(IFF(is_late_delivery OR is_not_delivered, sample_weight, 0)) / NULLIF(SUM(IFF(is_enriched, sample_weight, 0)), 0), 2) AS delivery_problem_pct,
+               ROUND(AVG(review_score), 2) AS avg_score
+        FROM KOMPASS_DB.SERVE.REVIEW_FACTS GROUP BY 1 ORDER BY complaint_rate_pct DESC""",
+    "headline_types": """
+        SELECT f.value::VARCHAR AS complaint_type,
+               ROUND(100 * SUM(r.sample_weight) / (SELECT SUM(sample_weight) FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE is_enriched), 2) AS share_pct
+        FROM KOMPASS_DB.SERVE.REVIEW_FACTS r, LATERAL FLATTEN(r.complaint_types) f
+        WHERE r.is_enriched GROUP BY 1 ORDER BY 2 DESC""",
+    "headline_churn": """
+        SELECT has_complaint, SUM(IFF(is_enriched, 1, 0)) AS analysed,
+               ROUND(100 * SUM(IFF(has_later_order, sample_weight, 0)) / NULLIF(SUM(sample_weight), 0), 2) AS repeat_pct
+        FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE is_enriched GROUP BY 1""",
+    "headline_late": """
+        SELECT delivered_late, SUM(IFF(is_enriched, 1, 0)) AS analysed,
+               ROUND(100 * SUM(IFF(has_complaint, sample_weight, 0)) / NULLIF(SUM(sample_weight), 0), 2) AS complaint_rate_pct,
+               ROUND(AVG(review_score), 2) AS avg_score
+        FROM KOMPASS_DB.SERVE.REVIEW_FACTS WHERE is_enriched GROUP BY 1""",
     "objects": """
         SELECT table_schema, table_name, table_type, row_count
         FROM KOMPASS_DB.INFORMATION_SCHEMA.TABLES
