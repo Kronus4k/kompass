@@ -52,6 +52,8 @@ FROM KOMPASS_DB.REVIEWS.REVIEWS_BASE b
 WHERE b.has_text
   AND NOT EXISTS (SELECT 1 FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED e
                   WHERE e.review_id = b.review_id AND e.order_id = b.order_id)
+  -- A rerun after a failed step must not pick a second sample.
+  AND NOT EXISTS (SELECT 1 FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED WHERE batch = 'sample')
 ORDER BY HASH(b.review_id, b.order_id)
 LIMIT 500;
 
