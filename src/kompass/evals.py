@@ -103,6 +103,7 @@ def agent_run(conn, agent: str, question: str, timeout: int = 180) -> dict:
     body = {"messages": [{"role": "user", "content": [{"type": "text", "text": question}]}]}
     start = time.time()
     r = requests.post(url, headers=headers, json=body, timeout=timeout)
+    r.encoding = "utf-8"  # server-sent events carry no charset; requests would guess latin-1
     out = parse_agent_stream(r.text) if r.ok else {"text": "", "tool_results": [], "error": r.text[:500]}
     out["status"] = r.status_code
     out["latency_s"] = round(time.time() - start, 2)
@@ -182,6 +183,7 @@ def run_grounded(conns, case) -> Result:
     ok = has_quote and score >= case.get("min_score", 0.7)
     return Result(case["id"], "grounded", ok, score, out["latency_s"],
                   {"has_quote": has_quote, "judge": reason, "evidence_count": len(evidence),
+                   "tool_results_sample": json.dumps(out["tool_results"])[:1200],
                    "answer": out["text"][:1500], "error": out["error"]})
 
 
