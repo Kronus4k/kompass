@@ -80,13 +80,33 @@ def parse_agent_stream(raw: str) -> dict:
     return {"text": text, "tool_results": tool_results, "error": error}
 
 
+def _walk(node, path=""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _walk(v, f"{path}.{k}")
+    elif isinstance(node, list):
+        for v in node:
+            yield from _walk(v, f"{path}[]")
+    else:
+        yield path, node
+
+
 def search_texts(tool_results: list) -> list[str]:
-    """Review texts the agent's search tools returned."""
+    """Review texts the agent's search tools returned (any leaf named review_text or text
+    under a search result)."""
     out = []
-    blob = json.dumps(tool_results)
-    for m in re.finditer(r'"review_text"\s*:\s*"((?:[^"\\]|\\.)*)"', blob):
-        out.append(json.loads(f'"{m.group(1)}"'))
+    for path, value in _walk(tool_results):
+        if not isinstance(value, str):
+            continue
+        leaf = path.rsplit(".", 1)[-1]
+        if leaf == "review_text" or (leaf == "text" and "search" in path.lower()):
+            out.append(value)
     return out
+
+
+def tool_paths(tool_results: list) -> list[str]:
+    """Distinct leaf paths, to see the shape of what tools returned."""
+    return sorted({p for p, _ in _walk(tool_results)})[:80]
 
 
 # ---------- Snowflake calls ----------
@@ -183,7 +203,7 @@ def run_grounded(conns, case) -> Result:
     ok = has_quote and score >= case.get("min_score", 0.7)
     return Result(case["id"], "grounded", ok, score, out["latency_s"],
                   {"has_quote": has_quote, "judge": reason, "evidence_count": len(evidence),
-                   "tool_results_sample": json.dumps(out["tool_results"])[:6000],
+                   "tool_paths": tool_paths(out["tool_results"]),
                    "answer": out["text"][:1500], "error": out["error"]})
 
 
