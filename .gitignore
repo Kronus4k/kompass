@@ -1,0 +1,17 @@
+# Keys and local settings never enter the repo
+*.p8
+*.pem
+*.pub
+passphrase.txt
+.env
+.env.*
+!.env.example
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+*.egg-info/
+# Eval run outputs (results go to KOMPASS_DB.OPS)
+evals/runs/

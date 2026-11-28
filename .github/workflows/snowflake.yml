@@ -1,0 +1,58 @@
+name: Snowflake
+
+# smoke: read-only checks (role, region, features, Slussen reads). deploy: apply snowflake/deploy.
+# Deploy runs on every push to main that touches snowflake/deploy, and on demand.
+on:
+  push:
+    branches: [main]
+    paths: ["snowflake/deploy/**", "src/kompass/deploy.py"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "smoke, deploy or plan"
+        required: true
+        default: smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snowflake
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
+      SNOWFLAKE_PRIVATE_KEY_PATH: ${{ runner.temp }}/rsa_key.p8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Write the private key to a temp file
+        env:
+          KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$KEY" > "$SNOWFLAKE_PRIVATE_KEY_PATH"
+      - name: Run
+        env:
+          TASK: ${{ github.event.inputs.task || 'deploy' }}
+        run: |
+          case "$TASK" in
+            smoke)  python -m kompass.smoke ;;
+            plan)   python -m kompass.deploy --dry-run ;;
+            deploy) python -m kompass.deploy ;;
+            *) echo "unknown task $TASK"; exit 1 ;;
+          esac
+      - name: Remove the key
+        if: always()
+        run: rm -f "$SNOWFLAKE_PRIVATE_KEY_PATH"
