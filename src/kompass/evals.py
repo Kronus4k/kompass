@@ -162,6 +162,11 @@ def judge(conn, question: str, answer: str, evidence: list[str]) -> tuple[float,
             last_error = str(exc).splitlines()[0][:200]
     if raw is None:
         return 0.0, f"no judge model available: {last_error}"
+    if raw.startswith('"'):  # AI_COMPLETE can return its text as a JSON string literal
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            pass
     m = re.search(r"\{.*\}", raw, re.S)
     try:
         data = json.loads(m.group(0)) if m else {}
