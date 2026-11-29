@@ -90,6 +90,23 @@ AI credits per step, from `SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY` (
 
 The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projected 7.47 credits for the stratified run and would have stopped above 10. `AI_CLASSIFY` is two thirds of the cost: its label descriptions are input tokens on every row. Agents and evals also run under the account's AI quota, which blocked agent calls for an hour on the first night: the guardrail working.
 
+## Roadmap: phase 2
+
+| Step | Why |
+| --- | --- |
+| Eval gate on every pull request, with thresholds per kind | A change to the semantic view, search or agent prompt cannot merge if answers get worse |
+| Agent prompt fixes, each with a new eval case: amounts in R$, no offers the tools cannot keep | Two issues seen in the first live demo; an eval keeps them fixed |
+| Human-labelled retrieval set (about 100 reviews) | Retrieval is scored against AI labels today; a human set removes that circularity |
+| Second independent label review, on the v2 descriptions | Measures whether v2 lifted the 52% agreement on complaint rows |
+| Incremental enrichment of new reviews (stream and task) behind the same cost gate | The sample is a one-off; new reviews should flow in automatically |
+| REST tool: a stored procedure that opens a GitHub issue through an external access integration | Lets an ops agent act, not just answer, with a scoped secret |
+| Ops search over Slussen's data contracts, runbooks and quarantine log | Answers "why was this batch rejected?" from the platform's own documents |
+| Terraform for the Kompass objects (roles, grants, search services, agents, MCP) | Same standard as Slussen: 105 objects under Terraform, plan clean |
+| Snowflake's native agent evaluation next to the eval harness | Compares Goal-Plan-Action scores with the tie-out and security cases |
+| Monitoring app (Streamlit in Snowflake) on eval results, cost per question and latency | Trends instead of one run |
+| OAuth for MCP clients instead of a demo token | Snowflake's recommended authentication for anything beyond a demo |
+| pgvector next to Cortex Search, on the same eval set | Shows when a managed search service beats a self-managed vector index, and at what cost |
+
 ## Repository layout
 
 ```
