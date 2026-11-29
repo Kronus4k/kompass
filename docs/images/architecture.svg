@@ -1,32 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
-  <title>Kompass architecture: Slussen data to AI enrichment, search, semantic views, agents and MCP, with evals</title>
-  <rect width="980" height="430" fill="#ffffff"/>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
-  <g fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)">
-    <path d="M190 120H230"/><path d="M190 290H230"/><path d="M320 170V248"/>
-    <path d="M410 280Q435 280 435 200T460 125"/><path d="M410 300H460"/>
-    <path d="M190 320Q210 345 300 345T460 315"/>
-    <path d="M640 120H690"/><path d="M640 260H690"/><path d="M845 205H880"/>
-  </g>
-  <text x="20" y="30" font-size="16" font-weight="600" fill="#1f2937">Slussen (read only)</text>
-  <text x="240" y="30" font-size="16" font-weight="600" fill="#1f2937">Kompass (KOMPASS_DB)</text>
-  <rect x="15" y="80" width="175" height="80" rx="8" fill="#eef2f7" stroke="#94a3b8"/>
-  <text x="28" y="110" font-weight="600">Bronze reviews</text><text x="28" y="130">99,224 rows, Portuguese</text><text x="28" y="148">contract-gated</text>
-  <rect x="15" y="250" width="175" height="80" rx="8" fill="#eef2f7" stroke="#94a3b8"/>
-  <text x="28" y="280" font-weight="600">Gold + SV_COMMERCIAL</text><text x="28" y="300">orders, GMV, retention</text><text x="28" y="318">RAP_MARKET</text>
-  <rect x="230" y="70" width="180" height="100" rx="8" fill="#fff7ed" stroke="#f59e0b"/>
-  <text x="244" y="98" font-weight="600">REVIEWS</text><text x="244" y="118">stratified sample 5,682</text><text x="244" y="136">AI_TRANSLATE, AI_REDACT,</text><text x="244" y="154">AI_CLASSIFY; cost gate</text>
-  <rect x="230" y="250" width="180" height="80" rx="8" fill="#fff7ed" stroke="#f59e0b"/>
-  <text x="244" y="278" font-weight="600">REVIEW_FACTS</text><text x="244" y="298">redacted English only</text><text x="244" y="316">sample weights, RAP_MARKET</text>
-  <rect x="460" y="70" width="180" height="100" rx="8" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="474" y="98" font-weight="600">Cortex Search x 5</text><text x="474" y="118">one service per market</text><text x="474" y="136">hybrid vector + keyword</text><text x="474" y="154">granted per market</text>
-  <rect x="460" y="190" width="180" height="140" rx="8" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="474" y="218" font-weight="600">Semantic views</text><text x="474" y="238">SV_REVIEWS (weighted</text><text x="474" y="256">complaint metrics)</text><text x="474" y="276">SV_COMMERCIAL (Slussen)</text><text x="474" y="296">Cortex Analyst, as caller</text>
-  <rect x="690" y="70" width="155" height="260" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="704" y="98" font-weight="600">Cortex Agents</text><text x="704" y="118">KOMPASS_&lt;MARKET&gt; x 5</text><text x="704" y="136">KOMPASS_ALL</text><text x="704" y="164">numbers first,</text><text x="704" y="182">quotes second,</text><text x="704" y="200">review text is data</text>
-  <text x="704" y="240" font-weight="600">MCP server</text><text x="704" y="260">KOMPASS_MCP</text><text x="704" y="278">agents only, no SQL tool</text>
-  <rect x="880" y="160" width="85" height="90" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
-  <text x="890" y="190" font-weight="600">Clients</text><text x="890" y="210">Claude</text><text x="890" y="228">VS Code</text>
-  <rect x="230" y="362" width="735" height="54" rx="8" fill="#fdf2f8" stroke="#ec4899"/>
-  <text x="244" y="386"><tspan font-weight="600">Evals in GitHub Actions, 21 cases:</tspan> numeric tie-outs, retrieval precision@5,</text><text x="244" y="404">LLM-judged groundedness, prompt injection, cross-market refusal. Results in KOMPASS_DB.OPS.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Arial, Helvetica, sans-serif">
+<title>Kompass architecture: Slussen data, AI enrichment, per-market search, semantic views, agents and MCP, with evals and governance</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker></defs>
+<rect width="1200" height="660" fill="#FFFFFF"/>
+<text x="40" y="48" font-size="22" font-weight="700" fill="#0B2545">Kompass turns 99,205 customer reviews into tested, market-isolated answers</text>
+<text x="40" y="74" font-size="13" fill="#52606D">Architecture on Snowflake. Slussen data is read only; everything Kompass builds lives in KOMPASS_DB.</text>
+<text x="40" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">1  SOURCE: SLUSSEN (READ ONLY)</text>
+<line x1="40" y1="132" x2="290" y2="132" stroke="#0B2545" stroke-width="1.5"/>
+<text x="330" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">2  PREPARE</text>
+<line x1="330" y1="132" x2="580" y2="132" stroke="#0B2545" stroke-width="1.5"/>
+<text x="620" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">3  RETRIEVE AND MEASURE</text>
+<line x1="620" y1="132" x2="870" y2="132" stroke="#0B2545" stroke-width="1.5"/>
+<text x="910" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">4  SERVE</text>
+<line x1="910" y1="132" x2="1160" y2="132" stroke="#0B2545" stroke-width="1.5"/>
+<rect x="40" y="150" width="250" height="124" fill="#F5F7FA" stroke="#CBD2D9"/>
+<rect x="40" y="150" width="4" height="124" fill="#52606D"/>
+<text x="58" y="180" font-size="14" font-weight="700" fill="#1F2933">Bronze reviews</text>
+<text x="58" y="206" font-size="12" fill="#52606D">99,224 rows, Portuguese</text>
+<text x="58" y="226" font-size="12" fill="#52606D">contract-gated, loaded by</text>
+<text x="58" y="246" font-size="12" fill="#52606D">Snowpipe</text>
+<rect x="40" y="312" width="250" height="124" fill="#F5F7FA" stroke="#CBD2D9"/>
+<rect x="40" y="312" width="4" height="124" fill="#52606D"/>
+<text x="58" y="342" font-size="14" font-weight="700" fill="#1F2933">Gold star schema</text>
+<text x="58" y="368" font-size="12" fill="#52606D">orders, GMV, retention</text>
+<text x="58" y="388" font-size="12" fill="#52606D">SV_COMMERCIAL semantic view</text>
+<text x="58" y="408" font-size="12" fill="#52606D">RAP_MARKET row access</text>
+<rect x="330" y="150" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="330" y="150" width="4" height="124" fill="#1D6FA3"/>
+<text x="348" y="180" font-size="14" font-weight="700" fill="#1F2933">AI enrichment</text>
+<text x="348" y="206" font-size="12" fill="#52606D">stratified sample, 5,682 reviews</text>
+<text x="348" y="226" font-size="12" fill="#52606D">translate, redact PII, classify</text>
+<text x="348" y="246" font-size="12" fill="#52606D">cost gate: 7.97 of 10 credits</text>
+<rect x="330" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="330" y="312" width="4" height="124" fill="#1D6FA3"/>
+<text x="348" y="342" font-size="14" font-weight="700" fill="#1F2933">REVIEW_FACTS</text>
+<text x="348" y="368" font-size="12" fill="#52606D">redacted English text only</text>
+<text x="348" y="388" font-size="12" fill="#52606D">sample weights per market</text>
+<text x="348" y="408" font-size="12" fill="#52606D">RAP_MARKET attached</text>
+<rect x="620" y="150" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="620" y="150" width="4" height="124" fill="#1D6FA3"/>
+<text x="638" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Search x 5</text>
+<text x="638" y="206" font-size="12" fill="#52606D">one service per market</text>
+<text x="638" y="226" font-size="12" fill="#52606D">hybrid vector + keyword</text>
+<text x="638" y="246" font-size="12" fill="#52606D">isolated by grant, not filter</text>
+<rect x="620" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="620" y="312" width="4" height="124" fill="#1D6FA3"/>
+<text x="638" y="342" font-size="14" font-weight="700" fill="#1F2933">Semantic views</text>
+<text x="638" y="368" font-size="12" fill="#52606D">SV_REVIEWS: weighted metrics</text>
+<text x="638" y="388" font-size="12" fill="#52606D">SV_COMMERCIAL from Slussen</text>
+<text x="638" y="408" font-size="12" fill="#52606D">Cortex Analyst runs as caller</text>
+<rect x="910" y="150" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="910" y="150" width="4" height="124" fill="#1D6FA3"/>
+<text x="928" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Agents x 6</text>
+<text x="928" y="206" font-size="12" fill="#52606D">one per market + all markets</text>
+<text x="928" y="226" font-size="12" fill="#52606D">numbers first, quotes second</text>
+<text x="928" y="246" font-size="12" fill="#52606D">review text treated as data</text>
+<rect x="910" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
+<rect x="910" y="312" width="4" height="124" fill="#1D6FA3"/>
+<text x="928" y="342" font-size="14" font-weight="700" fill="#1F2933">MCP server</text>
+<text x="928" y="368" font-size="12" fill="#52606D">agents only, no SQL tool</text>
+<text x="928" y="388" font-size="12" fill="#52606D">clients: Claude Desktop,</text>
+<text x="928" y="408" font-size="12" fill="#52606D">VS Code</text>
+<path d="M290 212 L328 212" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M290 374 L328 374" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M455 274 L455 310" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M580 354 L600 354 L600 212 L618 212" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M580 384 L618 384" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M870 212 L908 212" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M870 374 L890 374 L890 242 L908 242" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1035 274 L1035 310" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="40" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
+<rect x="40" y="476" width="4" height="112" fill="#0B2545"/>
+<text x="58" y="506" font-size="14" font-weight="700" fill="#1F2933">Evals: 21 of 21 pass</text>
+<text x="58" y="532" font-size="12" fill="#52606D">numeric 6/6 (Norte GMV ties out to Slussen: 409,522.85)</text>
+<text x="58" y="552" font-size="12" fill="#52606D">retrieval 6/6, grounded 4/4 (LLM judge), security 5/5</text>
+<text x="58" y="572" font-size="12" fill="#52606D">run in GitHub Actions; results in KOMPASS_DB.OPS</text>
+<rect x="620" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
+<rect x="620" y="476" width="4" height="112" fill="#0B2545"/>
+<text x="638" y="506" font-size="14" font-weight="700" fill="#1F2933">Governance and cost</text>
+<text x="638" y="532" font-size="12" fill="#52606D">key-pair CI user; secrets only in GitHub</text>
+<text x="638" y="552" font-size="12" fill="#52606D">isolation by grant per market; RAP_MARKET on facts</text>
+<text x="638" y="572" font-size="12" fill="#52606D">AI quota and a cost gate before every paid run</text>
+<text x="40" y="632" font-size="11" fill="#52606D">Source: Kompass repository; eval run 070f7a14645c and AI credits from ACCOUNT_USAGE, 29 November 2026.</text>
+<rect x="800" y="620" width="16" height="12" fill="#F5F7FA" stroke="#CBD2D9"/><rect x="800" y="620" width="3" height="12" fill="#52606D"/><text x="822" y="630" font-size="11" fill="#52606D">Slussen</text>
+<rect x="890" y="620" width="16" height="12" fill="#FFFFFF" stroke="#CBD2D9"/><rect x="890" y="620" width="3" height="12" fill="#1D6FA3"/><text x="912" y="630" font-size="11" fill="#52606D">Kompass (KOMPASS_DB)</text>
 </svg>

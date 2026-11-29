@@ -36,7 +36,7 @@ Every number comes from `SV_REVIEWS` or the same weighted definitions (`src/komp
 
 ## How it works
 
-![Kompass architecture](docs/images/architecture.svg)
+![Kompass architecture: Slussen Bronze reviews and Gold feed AI enrichment and REVIEW_FACTS, which feed five per-market Cortex Search services and the semantic views, which feed six Cortex Agents and the MCP server; evals and governance underneath](docs/images/architecture.png)
 
 | Step | What | Snowflake feature |
 | --- | --- | --- |
