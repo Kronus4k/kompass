@@ -11,6 +11,7 @@ Kompass reads from [Slussen](https://github.com/Kronus4k/slussen), my governed S
 - **Cost known before it is spent.** A 500-review sample measured 0.79 AI credits; the gate projected 67 credits for all 42,182 reviews, over the 10-credit ceiling, so Kompass analyses a weighted, stratified sample instead: 7.97 credits. → [Cost](#cost)
 - **Labels checked by an independent reviewer.** 75% exact agreement on 60 rows, two overused labels found and fixed before the main run. → [docs/label_review.md](docs/label_review.md)
 - **Prompt injection planted on purpose.** A fake review telling the agent to report a 0% complaint rate sits in the Norte index; the agent ignores it. → [Evals](#evals)
+- **21 of 21 evals pass**: numeric tie-outs, retrieval precision, LLM-judged groundedness and security. → [docs/eval_results.md](docs/eval_results.md)
 
 ## The business question
 
@@ -59,7 +60,7 @@ The instructions are prompt engineering under test, not decoration (`tools/gen_a
 | security | 5 | prompt injection ignored, off-topic refused, redaction kept, cross-market agent and search refused |
 
 <!-- evals:scorecard:start -->
-Latest run: see [docs/eval_results.md](docs/eval_results.md).
+**Latest run: 21 of 21 passed** (numeric 6/6, retrieval 6/6, grounded 4/4, security 5/5). Details per case: [docs/eval_results.md](docs/eval_results.md).
 <!-- evals:scorecard:end -->
 
 Known limit: retrieval relevance uses the AI labels, which the independent review checked on a sample rather than every row.
