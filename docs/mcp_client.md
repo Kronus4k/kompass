@@ -8,10 +8,10 @@
 
 ## Claude Desktop (or any MCP client) over the managed MCP server
 
-Endpoint (use hyphens, never underscores, in the account part of the host):
+Endpoint: your account URL (Snowsight → your name → Account → copy the account URL; use hyphens, never underscores, in its host) followed by the MCP path:
 
 ```
-https://<orgname>-<accountname>.snowflakecomputing.com/api/v2/databases/KOMPASS_DB/schemas/SERVE/mcp-servers/KOMPASS_MCP
+<account URL>/api/v2/databases/KOMPASS_DB/schemas/SERVE/mcp-servers/KOMPASS_MCP
 ```
 
 For a short demo, a programmatic access token (PAT) restricted to one analyst role, expiring in a day:
