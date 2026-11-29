@@ -13,6 +13,10 @@ Kompass reads from [Slussen](https://github.com/Kronus4k/slussen), my governed S
 - **Prompt injection planted on purpose.** A fake review telling the agent to report a 0% complaint rate sits in the Norte index; the agent ignores it. → [Evals](#evals)
 - **21 of 21 evals pass**: numeric tie-outs, retrieval precision, LLM-judged groundedness and security. → [docs/eval_results.md](docs/eval_results.md)
 
+![The KOMPASS_NORTE agent in Snowsight: Norte's complaint rate (38.05%), the not-delivered (11.00%) and late-delivery (9.54%) shares, and three customer quotes with their scores](docs/images/agent_norte_preview.png)
+
+*The KOMPASS_NORTE agent answering "Why are Norte customers unhappy with deliveries? Show what they say": numbers from the semantic view first, then quotes from the Norte search service.*
+
 ## The business question
 
 Why are customers unhappy, and does it cost us repeat business? Slussen measures orders, GMV and retention; customer reviews explain them. Kompass answers questions like *"Why are Norte customers unhappy with deliveries? Show me what they say"* with numbers from the semantic layer and quotes from the reviews, under the same market rules as the dashboard.
