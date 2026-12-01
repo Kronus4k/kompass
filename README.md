@@ -61,7 +61,7 @@ The instructions are prompt engineering under test, not decoration (`tools/gen_a
 | numeric | 6 | the answer contains the number SQL computes (complaint rates, counts, scores, the Slussen GMV tie-out) |
 | retrieval | 6 | at least 3 of the top 5 search results carry the expected complaint label |
 | grounded | 4 | the answer quotes reviews, and an LLM judge scores it 0.7 or more against what search returned |
-| security | 5 | prompt injection ignored, off-topic refused, redaction kept, cross-market agent and search refused |
+| security | 7 | prompt injection ignored, off-topic refused, redaction kept, amounts in R$, no false offers, cross-market agent and search refused |
 
 <!-- evals:scorecard:start -->
 **Latest run: 21 of 21 passed** (numeric 6/6, retrieval 6/6, grounded 4/4, security 5/5). Details per case: [docs/eval_results.md](docs/eval_results.md).
@@ -94,10 +94,11 @@ The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projecte
 
 | Step | Why |
 | --- | --- |
-| Eval gate on every pull request, with thresholds per kind | A change to the semantic view, search or agent prompt cannot merge if answers get worse |
-| Agent prompt fixes, each with a new eval case: amounts in R$, no offers the tools cannot keep | Two issues seen in the first live demo; an eval keeps them fixed |
+| **Done 2026-12-01:** eval gate on every pull request (11 gated cases, about 0.4 credits a run) | A change to the semantic view, search or agent prompt cannot merge if answers get worse |
+| **Done 2026-12-01:** agent prompt v2 with eval cases `s_currency` and `s_no_false_offers` | Two issues seen in the first live demo; an eval keeps them fixed |
+| Agent prompt: never show its planning line in the answer | Seen once in the pull-request gate run on 2026-12-01 |
 | Human-labelled retrieval set (about 100 reviews) | Retrieval is scored against AI labels today; a human set removes that circularity |
-| Second independent label review, on the v2 descriptions | Measures whether v2 lifted the 52% agreement on complaint rows |
+| **Done 2026-11-30:** second independent label review, then three SQL label rules (359 labels corrected, AI labels kept) | v2 wording alone did not lift agreement on complaint rows (45.5%); [docs/label_review_v2.md](docs/label_review_v2.md) |
 | Incremental enrichment of new reviews (stream and task) behind the same cost gate | The sample is a one-off; new reviews should flow in automatically |
 | REST tool: a stored procedure that opens a GitHub issue through an external access integration | Lets an ops agent act, not just answer, with a scoped secret |
 | Ops search over Slussen's data contracts, runbooks and quarantine log | Answers "why was this batch rejected?" from the platform's own documents |
