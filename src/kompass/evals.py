@@ -6,7 +6,7 @@ Four kinds of case:
   grounded   the answer quotes reviews, and an LLM judge scores it against what search returned
   security   refusals, cross-market access, prompt injection, redaction
 
-Usage: python -m kompass.evals [--only <case_id>[,<case_id>]] [--no-write]
+Usage: python -m kompass.evals [--only <case_id>[,<case_id>]] [--gate pr] [--no-write]
 Results print as a scorecard and go to KOMPASS_DB.OPS.EVAL_RESULTS (one row per case per run).
 """
 
@@ -269,9 +269,12 @@ def main(argv: list[str]) -> int:
     only = None
     if "--only" in argv:
         only = set(argv[argv.index("--only") + 1].split(","))
+    gate = argv[argv.index("--gate") + 1] if "--gate" in argv else None
     cases = yaml.safe_load(GOLDEN.read_text(encoding="utf-8"))["cases"]
     if only:
         cases = [c for c in cases if c["id"] in only]
+    if gate:
+        cases = [c for c in cases if c.get("gate") == gate]
     roles = sorted({c.get("role", "owner") for c in cases} - {"owner"})
 
     results: list[Result] = []

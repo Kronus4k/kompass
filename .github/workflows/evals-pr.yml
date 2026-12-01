@@ -1,0 +1,48 @@
+name: Eval gate
+
+# A pull request that changes what the agents read or say must pass the gated eval cases
+# (gate: pr in evals/golden.yaml): retrieval, cross-market refusals and 3 agent calls, about
+# 0.4 AI credits. Note: an agent change is only live after its migration deploys from main,
+# so for prompt changes the gate checks the agents as deployed. Forked pull requests get no
+# secrets, so the job runs only for branches of this repository.
+on:
+  pull_request:
+    paths: ["snowflake/**", "src/kompass/**", "evals/**", "tools/gen_agents.py"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Write the private key to a temp file
+        env:
+          KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          umask 077
+          key_path="$RUNNER_TEMP/rsa_key.p8"
+          printf '%s\n' "$KEY" > "$key_path"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Gated eval cases (every case must pass)
+        run: python -m kompass.evals --gate pr
+      - name: Remove the key
+        if: always()
+        run: rm -f "$SNOWFLAKE_PRIVATE_KEY_PATH"

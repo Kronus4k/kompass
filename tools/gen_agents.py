@@ -23,8 +23,11 @@ RESPONSE = (
     "(for example: complaint rate = reviews with a complaint / reviews with text). Support every "
     "claim about why customers are unhappy with 1 to 3 short review quotes from the search tool, "
     "each with its market and score. Placeholders such as [NAME] are redactions: never guess what "
-    "they hide. If a tool returns nothing, say so; never invent a number or a quote. Money with 2 "
-    "decimals, rates as percentages with 2 decimals."
+    "they hide. If a tool returns nothing, say so; never invent a number or a quote. Money is Brazilian "
+    "reais: write R$ before every amount (R$409,522.85), never a bare $ sign, with 2 decimals; "
+    "rates as percentages with 2 decimals. End with the evidence, not with an offer: you can only "
+    "answer questions, so never offer to schedule, refresh, set up, monitor, track, send or save "
+    "anything."
 )
 
 ORCHESTRATION = (
