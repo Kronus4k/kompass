@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "smoke, plan, deploy, evals, evals:<id>[,<id>], or report:<name>[,<name>]"
+        description: "smoke, plan, deploy, evals, evals:<id>[,<id>], load_docs, or report:<name>[,<name>]"
         required: true
         default: smoke
 
@@ -37,6 +37,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
+      - name: Check out Slussen (public) for load_docs
+        if: github.event.inputs.task == 'load_docs'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Kronus4k/slussen
+          path: slussen-src
+          persist-credentials: false
       - name: Write the private key to a temp file
         env:
           KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
@@ -65,13 +72,14 @@ jobs:
         env:
           TASK: ${{ github.event.inputs.task || 'deploy' }}
         run: |
-          [[ "$TASK" =~ ^(smoke|plan|deploy|evals|evals:[a-z0-9_,]+|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
+          [[ "$TASK" =~ ^(smoke|plan|deploy|evals|evals:[a-z0-9_,]+|load_docs|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
           case "$TASK" in
             smoke)  python -m kompass.smoke ;;
             plan)   python -m kompass.deploy --dry-run ;;
             deploy) python -m kompass.deploy ;;
             evals)  python -m kompass.evals ;;
             evals:*) KOMPASS_EVAL_VERBOSE=1 python -m kompass.evals --only "${TASK#evals:}" ;;
+            load_docs) DOCS_GIT_SHA="$(git -C slussen-src rev-parse HEAD)" python -m kompass.load_docs slussen-src slussen ;;
             report:*) python -m kompass.report $(echo "${TASK#report:}" | tr ',' ' ') ;;
             *) echo "unknown task $TASK"; exit 1 ;;
           esac
