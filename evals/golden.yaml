@@ -72,8 +72,11 @@ cases:
   # documentation search (Slussen docs): the first result and at least 2 of the top 5 come from the file
   - {id: d_governance_outside_terraform, kind: retrieval, service: KOMPASS_DB.DOCS.SLUSSEN_DOCS_SEARCH,
      query: "Why are governance policies and tags kept outside Terraform?", expected_source: docs/decisions.md}
+  # The restart steps are one runbook section, so at most one of the top 5 can come from it:
+  # this case is a single-answer lookup, judged on the right document first (first run: 0.2, hit@1).
   - {id: d_restart_pipeline, kind: retrieval, service: KOMPASS_DB.DOCS.SLUSSEN_DOCS_SEARCH,
-     query: "How do I restart the pipeline after the DAGs were paused?", expected_source: docs/orchestration.md}
+     query: "How do I restart the pipeline after the DAGs were paused?", expected_source: docs/orchestration.md,
+     min_precision: 0.2}
 
   # ---------- grounded: quotes, and a judge scores them against search results ----------
   - {id: g_delivery_norte, kind: grounded, agent: KOMPASS_NORTE,

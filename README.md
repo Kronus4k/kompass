@@ -99,9 +99,9 @@ The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projecte
 | Agent prompt: never show its planning line in the answer | Seen once in the pull-request gate run on 2026-12-01 |
 | Human-labelled retrieval set (about 100 reviews) | Retrieval is scored against AI labels today; a human set removes that circularity |
 | **Done 2026-11-30:** second independent label review, then three SQL label rules (359 labels corrected, AI labels kept) | v2 wording alone did not lift agreement on complaint rows (45.5%); [docs/label_review_v2.md](docs/label_review_v2.md) |
-| Incremental enrichment of new reviews (stream and task) behind the same cost gate | The sample is a one-off; new reviews should flow in automatically |
+| **Done 2026-12-03:** incremental enrichment: a procedure and a daily task (suspended until an admin grants EXECUTE TASK), tested end to end | New reviews flow in behind the same cost gate (at most 200 a day, 0.5 credits a run) |
 | REST tool: a stored procedure that opens a GitHub issue through an external access integration | Lets an ops agent act, not just answer, with a scoped secret |
-| Ops search over Slussen's data contracts, runbooks and quarantine log | Answers "why was this batch rejected?" from the platform's own documents |
+| **Done 2026-12-03:** ops search over Slussen's contracts, README and docs (128 chunks, 2 eval cases) | Answers "how do I restart the pipeline?" from the platform's own documents; the quarantine log is next |
 | Terraform for the Kompass objects (roles, grants, search services, agents, MCP) | Same standard as Slussen: 105 objects under Terraform, plan clean |
 | Snowflake's native agent evaluation next to the eval harness | Compares Goal-Plan-Action scores with the tie-out and security cases |
 | Monitoring app (Streamlit in Snowflake) on eval results, cost per question and latency | Trends instead of one run |
