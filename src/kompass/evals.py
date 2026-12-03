@@ -134,10 +134,11 @@ def agent_run(conn, agent: str, question: str, timeout: int = 180) -> dict:
     return out
 
 
-def search(conn, service: str, query: str, limit: int) -> list[dict]:
+def search(conn, service: str, query: str, limit: int,
+           columns: tuple = ("review_key", "review_text", "complaint_types")) -> list[dict]:
     from kompass.snow import query as q
 
-    spec = json.dumps({"query": query, "columns": ["review_key", "review_text", "complaint_types"], "limit": limit})
+    spec = json.dumps({"query": query, "columns": list(columns), "limit": limit})
     rows = q(conn, "SELECT SNOWFLAKE.CORTEX.SEARCH_PREVIEW(%s, %s) AS r", (service, spec))
     return json.loads(rows[0]["R"]).get("results", [])
 
@@ -201,6 +202,14 @@ def run_numeric(conns, case) -> Result:
 
 def run_retrieval(conns, case) -> Result:
     k = case.get("k", 5)
+    if "expected_source" in case:  # documentation search: relevant = from the expected file
+        hits = search(conns["owner"], case["service"], case["query"], k, ("chunk_id", "source_path", "heading"))
+        relevant = [case["expected_source"] in (h.get("source_path") or "") for h in hits]
+        precision = sum(relevant) / k
+        ok = bool(relevant[:1] and relevant[0]) and precision >= case.get("min_precision", 0.4)
+        return Result(case["id"], "retrieval", ok, round(precision, 3), None,
+                      {"hit_at_1": bool(relevant[:1] and relevant[0]), "relevant": relevant,
+                       "sources": [h.get("source_path") for h in hits]})
     hits = search(conns["owner"], case["service"], case["query"], k)
     labels = [h.get("complaint_types") or [] for h in hits]
     if labels and isinstance(labels[0], str):
