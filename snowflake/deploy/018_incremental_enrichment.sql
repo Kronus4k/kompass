@@ -68,23 +68,22 @@ BEGIN
   new_base := SQLROWCOUNT;
 
   -- 2. How many new reviews with text wait for enrichment (at most MAX_ROWS this run).
-  SELECT COUNT(*) INTO :to_enrich FROM (
-    SELECT 1 FROM KOMPASS_DB.REVIEWS.REVIEWS_BASE b
+  to_enrich := (
+    SELECT LEAST(COUNT(*), :max_rows) FROM KOMPASS_DB.REVIEWS.REVIEWS_BASE b
     WHERE b.added_at IS NOT NULL AND b.has_text
       AND NOT EXISTS (SELECT 1 FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED e
-                      WHERE e.review_id = b.review_id AND e.order_id = b.order_id)
-    QUALIFY ROW_NUMBER() OVER (ORDER BY b.added_at, b.review_id) <= :max_rows);
+                      WHERE e.review_id = b.review_id AND e.order_id = b.order_id));
   IF (to_enrich = 0) THEN
     RETURN 'New base rows: ' || new_base || '; nothing to enrich';
   END IF;
 
   -- 3. Cost gate: measured credits per review of the stratified run (translate, redact, classify).
-  SELECT SUM(h.token_credits) / NULLIF((SELECT COUNT(*) FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED
-                                        WHERE batch = 'stratified'), 0)
-    INTO :per_row
-  FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY h
-  WHERE h.query_tag = 'kompass:enrich:stratified'
-    AND h.function_name IN ('AI_TRANSLATE', 'AI_REDACT', 'AI_CLASSIFY');
+  per_row := (
+    SELECT SUM(h.token_credits) / NULLIF((SELECT COUNT(*) FROM KOMPASS_DB.REVIEWS.REVIEWS_ENRICHED
+                                          WHERE batch = 'stratified'), 0)
+    FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY h
+    WHERE h.query_tag = 'kompass:enrich:stratified'
+      AND h.function_name IN ('AI_TRANSLATE', 'AI_REDACT', 'AI_CLASSIFY'));
   IF (per_row IS NULL OR per_row = 0) THEN
     RAISE not_measured;
   END IF;
