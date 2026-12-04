@@ -103,8 +103,8 @@ The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projecte
 | REST tool: a stored procedure that opens a GitHub issue through an external access integration | Lets an ops agent act, not just answer, with a scoped secret |
 | **Done 2026-12-03:** ops search over Slussen's contracts, README and docs (128 chunks, 2 eval cases) | Answers "how do I restart the pipeline?" from the platform's own documents; the quarantine log is next |
 | Terraform for the Kompass objects (roles, grants, search services, agents, MCP) | Same standard as Slussen: 105 objects under Terraform, plan clean |
-| Snowflake's native agent evaluation next to the eval harness | Compares Goal-Plan-Action scores with the tie-out and security cases |
-| Monitoring app (Streamlit in Snowflake) on eval results, cost per question and latency | Trends instead of one run |
+| **Ready, waiting for one grant:** Snowflake's native agent evaluation (dataset of 6 questions with SQL ground truth, config, runner) | Needs EXECUTE TASK ON ACCOUNT ([snowflake/setup/02_execute_task.sql](snowflake/setup/02_execute_task.sql)); then Actions → Snowflake → `native_eval` |
+| **Done 2026-12-04:** monitoring views in `KOMPASS_DB.OPS` and a Streamlit in Snowflake app, `Kompass monitoring` (pass rate per run, latest result per case, AI credits per day) | Trends instead of one run; deployed from CI (`deploy_app`) |
 | OAuth for MCP clients instead of a demo token | Snowflake's recommended authentication for anything beyond a demo |
 | pgvector next to Cortex Search, on the same eval set | Shows when a managed search service beats a self-managed vector index, and at what cost |
 
