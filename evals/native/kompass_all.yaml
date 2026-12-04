@@ -1,0 +1,28 @@
+# Snowflake native agent evaluation (Goal-Plan-Action metrics) for KOMPASS_ALL.
+# Dataset: KOMPASS_DB.OPS.AGENT_EVAL_QUESTIONS (migration 019), whose ground truth comes from the
+# same SQL truths as evals/golden.yaml. Uploaded to @KOMPASS_DB.OPS.EVAL_CONFIG and started by
+# `python -m kompass.native_eval` (Actions -> Snowflake -> native_eval).
+# Needs EXECUTE TASK ON ACCOUNT for KOMPASS_DEPLOYER (snowflake/setup/02_execute_task.sql).
+# Not yet run: verify the dataset block on the first run (the feature's YAML keys may differ).
+dataset:
+  dataset_type: "cortex agent"
+  table_name: "KOMPASS_DB.OPS.AGENT_EVAL_QUESTIONS"
+  dataset_name: "KOMPASS_DB.OPS.KOMPASS_AGENT_EVALSET"
+  column_mapping:
+    query_text: "QUESTION"
+    ground_truth: "GROUND_TRUTH"
+
+evaluation:
+  agent_params:
+    agent_name: "KOMPASS_DB.SERVE.KOMPASS_ALL"
+    agent_type: "CORTEX AGENT"
+  run_params:
+    label: "kompass-all"
+    description: "Kompass agent for all markets: numbers, evidence, refusals"
+  source_metadata:
+    type: "dataset"
+    dataset_name: "KOMPASS_DB.OPS.KOMPASS_AGENT_EVALSET"
+
+metrics:
+  - "answer_correctness"
+  - "logical_consistency"
