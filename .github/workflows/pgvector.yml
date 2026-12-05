@@ -1,0 +1,51 @@
+name: pgvector comparison
+
+# pgvector vs Cortex Search on the same reviews, embedding model and retrieval cases
+# (src/kompass/pgvector_compare.py). Postgres with pgvector runs as a service container for the
+# job only; nothing outside Snowflake keeps the data. Image: pgvector's documented pg17 tag
+# (not digest-pinned: Docker Hub was not reachable from the build environment to read a digest).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: compare-only
+          POSTGRES_DB: kompass
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
+      PG_DSN: postgresql://postgres:compare-only@localhost:5432/kompass
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[compare]"
+      - name: Write the private key to a temp file
+        env:
+          KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          umask 077
+          key_path="$RUNNER_TEMP/rsa_key.p8"
+          printf '%s\n' "$KEY" > "$key_path"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Compare
+        run: python -m kompass.pgvector_compare
+      - name: Remove the key
+        if: always()
+        run: rm -f "$SNOWFLAKE_PRIVATE_KEY_PATH"
