@@ -11,6 +11,7 @@ Kompass reads from [Slussen](https://github.com/Kronus4k/slussen), my governed S
 - **Cost known before it is spent.** A 500-review sample measured 0.79 AI credits; the gate projected 67 credits for all 42,182 reviews, over the 10-credit ceiling, so Kompass analyses a weighted, stratified sample instead: 7.97 credits. → [Cost](#cost)
 - **Labels checked by an independent reviewer.** 75% exact agreement on 60 rows, two overused labels found and fixed before the main run. → [docs/label_review.md](docs/label_review.md)
 - **Prompt injection planted on purpose.** A fake review telling the agent to report a 0% complaint rate sits in the Norte index; the agent ignores it. → [Evals](#evals)
+- **pgvector compared on the same data:** Cortex Search's hybrid ranking found the right reviews more often (precision@5 0.97 against 0.73); pgvector's index lookup was faster. → [docs/pgvector_vs_cortex_search.md](docs/pgvector_vs_cortex_search.md)
 - **21 of 21 evals pass**: numeric tie-outs, retrieval precision, LLM-judged groundedness and security. → [docs/eval_results.md](docs/eval_results.md)
 
 ![The KOMPASS_NORTE agent in Snowsight: Norte's complaint rate (38.05%), the not-delivered (11.00%) and late-delivery (9.54%) shares, and three customer quotes with their scores](docs/images/agent_norte_preview.png)
@@ -106,7 +107,7 @@ The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projecte
 | **Ready, waiting for one grant:** Snowflake's native agent evaluation (dataset of 6 questions with SQL ground truth, config, runner) | Needs EXECUTE TASK ON ACCOUNT ([snowflake/setup/02_execute_task.sql](snowflake/setup/02_execute_task.sql)); then Actions → Snowflake → `native_eval` |
 | **Done 2026-12-04:** monitoring views in `KOMPASS_DB.OPS` and a Streamlit in Snowflake app, `Kompass monitoring` (pass rate per run, latest result per case, AI credits per day) | Trends instead of one run; deployed from CI (`deploy_app`) |
 | OAuth for MCP clients instead of a demo token | Snowflake's recommended authentication for anything beyond a demo |
-| pgvector next to Cortex Search, on the same eval set | Shows when a managed search service beats a self-managed vector index, and at what cost |
+| **Done 2026-12-05:** pgvector next to Cortex Search on the same reviews, model and cases: precision@5 0.73 against 0.97 ([docs/pgvector_vs_cortex_search.md](docs/pgvector_vs_cortex_search.md)) | Shows when a managed search service beats a self-managed vector index, and at what cost |
 
 ## Repository layout
 
