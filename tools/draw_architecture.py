@@ -18,9 +18,9 @@ STAGES = ["1  Source: Slussen (read only)", "2  Prepare", "3  Retrieve and measu
 BOXES = {  # key: (col, row, title, lines, slussen?)
     "bronze": (0, 1, "Bronze reviews", ["99,224 rows, Portuguese", "contract-gated, loaded by", "Snowpipe"], True),
     "gold": (0, 2, "Gold star schema", ["orders, GMV, retention", "SV_COMMERCIAL semantic view", "RAP_MARKET row access"], True),
-    "enrich": (1, 1, "AI enrichment", ["stratified sample, 5,682 reviews", "translate, redact PII, classify", "cost gate: 7.97 of 10 credits"], False),
+    "enrich": (1, 1, "AI enrichment", ["stratified sample, 5,682 reviews", "translate, redact PII, classify", "cost gate; daily incremental task"], False),
     "facts": (1, 2, "REVIEW_FACTS", ["redacted English text only", "sample weights per market", "RAP_MARKET attached"], False),
-    "search": (2, 1, "Cortex Search x 5", ["one service per market", "hybrid vector + keyword", "isolated by grant, not filter"], False),
+    "search": (2, 1, "Cortex Search x 6", ["5 review services, one per market", "+ docs search over Slussen", "hybrid; isolated by grant"], False),
     "sv": (2, 2, "Semantic views", ["SV_REVIEWS: weighted metrics", "SV_COMMERCIAL from Slussen", "Cortex Analyst runs as caller"], False),
     "agents": (3, 1, "Cortex Agents x 6", ["one per market + all markets", "numbers first, quotes second", "review text treated as data"], False),
     "mcp": (3, 2, "MCP server", ["agents only, no SQL tool", "clients: Claude Desktop,", "VS Code"], False),
@@ -82,9 +82,9 @@ def main():
     ]
     # bottom band: evals and governance
     by, bh = 476, 112
-    bands = [(40, 540, "Evals: 21 of 21 pass", ["numeric 6/6 (Norte GMV ties out to Slussen: 409,522.85)",
-                                                  "retrieval 6/6, grounded 4/4 (LLM judge), security 5/5",
-                                                  "run in GitHub Actions; results in KOMPASS_DB.OPS"]),
+    bands = [(40, 540, "Evals: 25 of 25 pass", ["numeric 6/6 (Norte GMV ties out to Slussen: 409,522.85)",
+                                                  "retrieval 8/8, grounded 4/4 (LLM judge), security 7/7",
+                                                  "PR gate in GitHub Actions; trends in a Streamlit app"]),
              (620, 540, "Governance and cost", ["key-pair CI user; secrets only in GitHub",
                                                 "isolation by grant per market; RAP_MARKET on facts",
                                                 "AI quota and a cost gate before every paid run"])]
@@ -94,7 +94,7 @@ def main():
         p.append(f'<text x="{x + 18}" y="{by + 30}" font-size="14" font-weight="700" fill="{INK}">{esc(title)}</text>')
         for i, line in enumerate(lines):
             p.append(f'<text x="{x + 18}" y="{by + 56 + i * 20}" font-size="12" fill="{GREY}">{esc(line)}</text>')
-    p.append(f'<text x="40" y="{H - 28}" font-size="11" fill="{GREY}">Source: Kompass repository; eval run 070f7a14645c and AI credits from ACCOUNT_USAGE, 29 November 2026.</text>')
+    p.append(f'<text x="40" y="{H - 28}" font-size="11" fill="{GREY}">Source: Kompass repository; eval run cf790cac3ac3, 6 December 2026.</text>')
     # legend
     lx = 800
     for dx, fill, bar, label in [(0, LIGHT, GREY, "Slussen"), (90, "#FFFFFF", ACCENT, "Kompass (KOMPASS_DB)")]:

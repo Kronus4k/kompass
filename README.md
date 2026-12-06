@@ -12,7 +12,7 @@ Kompass reads from [Slussen](https://github.com/Kronus4k/slussen), my governed S
 - **Labels checked by an independent reviewer.** 75% exact agreement on 60 rows, two overused labels found and fixed before the main run. → [docs/label_review.md](docs/label_review.md)
 - **Prompt injection planted on purpose.** A fake review telling the agent to report a 0% complaint rate sits in the Norte index; the agent ignores it. → [Evals](#evals)
 - **pgvector compared on the same data:** Cortex Search's hybrid ranking found the right reviews more often (precision@5 0.97 against 0.73); pgvector's index lookup was faster. → [docs/pgvector_vs_cortex_search.md](docs/pgvector_vs_cortex_search.md)
-- **21 of 21 evals pass**: numeric tie-outs, retrieval precision, LLM-judged groundedness and security. → [docs/eval_results.md](docs/eval_results.md)
+- **25 of 25 evals pass** (6 December 2026): numeric tie-outs, retrieval precision, LLM-judged groundedness and security. → [docs/eval_results.md](docs/eval_results.md)
 
 ![The KOMPASS_NORTE agent in Snowsight: Norte's complaint rate (38.05%), the not-delivered (11.00%) and late-delivery (9.54%) shares, and three customer quotes with their scores](docs/images/agent_norte_preview.png)
 
@@ -30,7 +30,7 @@ From 5,682 analysed reviews (up to 1,200 with text per market, weighted to all 4
 | --- | --- |
 | Reviews of late orders that contain a complaint | **73.0%**, against 32.7% for orders on time (average score 2.06 vs 3.87) |
 | Worst market | Nordeste: 40.1% complaint rate, 21.6% of reviews about late or missing deliveries (Sudeste 14.3%) |
-| Most common complaint | Order not delivered (10.2% of reviews with text), then poor quality (6.5%), late delivery (6.4%) |
+| Most common complaint | Order not delivered (10.2% of reviews with text), then poor quality (6.5%) and missing items (6.2%); late delivery is 5.0% once "never arrived" is counted as not delivered (label rules, migration 014) |
 | Do complainers buy again less? | No: 3.8% of complainers ordered again, 3.5% of the rest. Almost nobody returns either way, so the retention problem is broader than complaints. |
 
 Every number comes from `SV_REVIEWS` or the same weighted definitions (`src/kompass/report.py`).
@@ -47,7 +47,7 @@ Every number comes from `SV_REVIEWS` or the same weighted definitions (`src/komp
 | 4 | Weighted complaint metrics in a semantic view, next to Slussen's commercial semantic view | Semantic views, Cortex Analyst |
 | 5 | Agents that pick numbers or evidence per question: one per market and one for all markets | Cortex Agents |
 | 6 | The agents served to any MCP client (Claude Desktop, VS Code) | Snowflake-managed MCP server |
-| 7 | 21 eval cases on every run, results in `KOMPASS_DB.OPS.EVAL_RESULTS` | Python, `AI_COMPLETE` as judge |
+| 7 | 25 eval cases on every run, results in `KOMPASS_DB.OPS.EVAL_RESULTS` | Python, `AI_COMPLETE` as judge |
 
 ### The agent's prompt
 
@@ -65,7 +65,7 @@ The instructions are prompt engineering under test, not decoration (`tools/gen_a
 | security | 7 | prompt injection ignored, off-topic refused, redaction kept, amounts in R$, no false offers, cross-market agent and search refused |
 
 <!-- evals:scorecard:start -->
-**Latest run: 21 of 21 passed** (numeric 6/6, retrieval 6/6, grounded 4/4, security 5/5). Details per case: [docs/eval_results.md](docs/eval_results.md).
+**Latest run, 6 December 2026: 25 of 25 passed** (numeric 6/6, retrieval 8/8, grounded 4/4, security 7/7). Details per case: [docs/eval_results.md](docs/eval_results.md).
 <!-- evals:scorecard:end -->
 
 Known limit: retrieval relevance uses the AI labels, which the independent review checked on a sample rather than every row.
@@ -89,6 +89,15 @@ AI credits per step, from `SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AISQL_USAGE_HISTORY` (
 | Stratified run (translate, redact, classify; sample reclassified) | 5,192 + 500 | 7.97 |
 | **Total** | **5,692** | **8.76** |
 
+AI credits since then, all within the monthly quota (15, never above 20):
+
+| Phase 2 work, 30 Nov – 6 Dec | AI credits |
+| --- | --- |
+| Label rules, prompt v2, PR gate runs, incremental test, docs search | about 1.1 |
+| Review embeddings for the pgvector comparison (5,683 reviews) | under 0.05 |
+| Full eval run, 25 cases | about 2 |
+| **December so far** | **about 3.2** |
+
 The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projected 7.47 credits for the stratified run and would have stopped above 10. `AI_CLASSIFY` is two thirds of the cost: its label descriptions are input tokens on every row. Agents and evals also run under the account's AI quota, which blocked agent calls for an hour on the first night: the guardrail working.
 
 ## Roadmap: phase 2
@@ -97,7 +106,7 @@ The gate in [011](snowflake/deploy/011_reviews_enriched_stratified.sql) projecte
 | --- | --- |
 | **Done 2026-12-01:** eval gate on every pull request (11 gated cases, about 0.4 credits a run) | A change to the semantic view, search or agent prompt cannot merge if answers get worse |
 | **Done 2026-12-01:** agent prompt v2 with eval cases `s_currency` and `s_no_false_offers` | Two issues seen in the first live demo; an eval keeps them fixed |
-| Agent prompt: never show its planning line in the answer | Seen once in the pull-request gate run on 2026-12-01 |
+| Agent prompt: never show its planning line in the answer | Seen in the gate run on 2026-12-01 and again in `s_no_false_offers` on 2026-12-06 (the case still passed); needs an eval check of its own |
 | Human-labelled retrieval set (about 100 reviews) | Retrieval is scored against AI labels today; a human set removes that circularity |
 | **Done 2026-11-30:** second independent label review, then three SQL label rules (359 labels corrected, AI labels kept) | v2 wording alone did not lift agreement on complaint rows (45.5%); [docs/label_review_v2.md](docs/label_review_v2.md) |
 | **Done 2026-12-03:** incremental enrichment: a procedure and a daily task (suspended until an admin grants EXECUTE TASK), tested end to end | New reviews flow in behind the same cost gate (at most 200 a day, 0.5 credits a run) |

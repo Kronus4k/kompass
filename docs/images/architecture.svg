@@ -29,7 +29,7 @@
 <text x="348" y="180" font-size="14" font-weight="700" fill="#1F2933">AI enrichment</text>
 <text x="348" y="206" font-size="12" fill="#52606D">stratified sample, 5,682 reviews</text>
 <text x="348" y="226" font-size="12" fill="#52606D">translate, redact PII, classify</text>
-<text x="348" y="246" font-size="12" fill="#52606D">cost gate: 7.97 of 10 credits</text>
+<text x="348" y="246" font-size="12" fill="#52606D">cost gate; daily incremental task</text>
 <rect x="330" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="330" y="312" width="4" height="124" fill="#1D6FA3"/>
 <text x="348" y="342" font-size="14" font-weight="700" fill="#1F2933">REVIEW_FACTS</text>
@@ -38,10 +38,10 @@
 <text x="348" y="408" font-size="12" fill="#52606D">RAP_MARKET attached</text>
 <rect x="620" y="150" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="620" y="150" width="4" height="124" fill="#1D6FA3"/>
-<text x="638" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Search x 5</text>
-<text x="638" y="206" font-size="12" fill="#52606D">one service per market</text>
-<text x="638" y="226" font-size="12" fill="#52606D">hybrid vector + keyword</text>
-<text x="638" y="246" font-size="12" fill="#52606D">isolated by grant, not filter</text>
+<text x="638" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Search x 6</text>
+<text x="638" y="206" font-size="12" fill="#52606D">5 review services, one per market</text>
+<text x="638" y="226" font-size="12" fill="#52606D">+ docs search over Slussen</text>
+<text x="638" y="246" font-size="12" fill="#52606D">hybrid; isolated by grant</text>
 <rect x="620" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="620" y="312" width="4" height="124" fill="#1D6FA3"/>
 <text x="638" y="342" font-size="14" font-weight="700" fill="#1F2933">Semantic views</text>
@@ -70,17 +70,17 @@
 <path d="M1035 274 L1035 310" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
 <rect x="40" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="40" y="476" width="4" height="112" fill="#0B2545"/>
-<text x="58" y="506" font-size="14" font-weight="700" fill="#1F2933">Evals: 21 of 21 pass</text>
+<text x="58" y="506" font-size="14" font-weight="700" fill="#1F2933">Evals: 25 of 25 pass</text>
 <text x="58" y="532" font-size="12" fill="#52606D">numeric 6/6 (Norte GMV ties out to Slussen: 409,522.85)</text>
-<text x="58" y="552" font-size="12" fill="#52606D">retrieval 6/6, grounded 4/4 (LLM judge), security 5/5</text>
-<text x="58" y="572" font-size="12" fill="#52606D">run in GitHub Actions; results in KOMPASS_DB.OPS</text>
+<text x="58" y="552" font-size="12" fill="#52606D">retrieval 8/8, grounded 4/4 (LLM judge), security 7/7</text>
+<text x="58" y="572" font-size="12" fill="#52606D">PR gate in GitHub Actions; trends in a Streamlit app</text>
 <rect x="620" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="620" y="476" width="4" height="112" fill="#0B2545"/>
 <text x="638" y="506" font-size="14" font-weight="700" fill="#1F2933">Governance and cost</text>
 <text x="638" y="532" font-size="12" fill="#52606D">key-pair CI user; secrets only in GitHub</text>
 <text x="638" y="552" font-size="12" fill="#52606D">isolation by grant per market; RAP_MARKET on facts</text>
 <text x="638" y="572" font-size="12" fill="#52606D">AI quota and a cost gate before every paid run</text>
-<text x="40" y="632" font-size="11" fill="#52606D">Source: Kompass repository; eval run 070f7a14645c and AI credits from ACCOUNT_USAGE, 29 November 2026.</text>
+<text x="40" y="632" font-size="11" fill="#52606D">Source: Kompass repository; eval run cf790cac3ac3, 6 December 2026.</text>
 <rect x="800" y="620" width="16" height="12" fill="#F5F7FA" stroke="#CBD2D9"/><rect x="800" y="620" width="3" height="12" fill="#52606D"/><text x="822" y="630" font-size="11" fill="#52606D">Slussen</text>
 <rect x="890" y="620" width="16" height="12" fill="#FFFFFF" stroke="#CBD2D9"/><rect x="890" y="620" width="3" height="12" fill="#1D6FA3"/><text x="912" y="630" font-size="11" fill="#52606D">Kompass (KOMPASS_DB)</text>
 </svg>
