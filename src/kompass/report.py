@@ -83,8 +83,8 @@ REPORTS = {
         SELECT table_schema, table_name, table_type, row_count
         FROM KOMPASS_DB.INFORMATION_SCHEMA.TABLES
         WHERE table_schema <> 'INFORMATION_SCHEMA' ORDER BY 1, 2""",
-    "github_check": "CALL KOMPASS_DB.OPS.CHECK_GITHUB_ACCESS()",
-    "agent_actions": "SELECT * FROM KOMPASS_DB.OPS.AGENT_ACTIONS ORDER BY action_at DESC LIMIT 20",
+    "issue_test": "CALL KOMPASS_DB.OPS.REQUEST_GITHUB_ISSUE('Test: Kompass REST tool end to end', 'Queued from CI to test the issue outbox. Safe to close.')",
+    "outbox": "SELECT request_id, requested_at, requested_by, title, status, issue_url, error FROM KOMPASS_DB.OPS.ISSUE_OUTBOX ORDER BY request_id DESC LIMIT 20",
 }
 
 
