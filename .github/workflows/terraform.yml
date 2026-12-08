@@ -34,7 +34,6 @@ jobs:
       SNOWFLAKE_ROLE: KOMPASS_DEPLOYER
       SNOWFLAKE_WAREHOUSE: TRANSFORM_WH
       SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
-      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,10 +66,15 @@ jobs:
         env:
           KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
           ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
         run: |
           umask 077
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/rsa_key.p8"
           echo "TF_VAR_snowflake_private_key_path=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
+          # The secret carries trailing whitespace; the Python tools strip it too.
+          pass=$(printf '%s' "$PASSPHRASE" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+          echo "::add-mask::$pass"
+          echo "SNOWFLAKE_PRIVATE_KEY_PASSPHRASE=$pass" >> "$GITHUB_ENV"
           acct=$(echo "$ACCOUNT" | tr -d '[:space:]')
           echo "SNOWFLAKE_ORGANIZATION_NAME=${acct%%-*}" >> "$GITHUB_ENV"
           echo "SNOWFLAKE_ACCOUNT_NAME=${acct#*-}" >> "$GITHUB_ENV"
