@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "smoke, plan, deploy, evals, evals:<id>[,<id>], load_docs, deploy_app, native_eval, or report:<name>[,<name>]"
+        description: "smoke, plan, deploy, evals, evals:<id>[,<id>], load_docs, deploy_app, native_eval, ops_demo, or report:<name>[,<name>]"
         required: true
         default: smoke
 
@@ -72,12 +72,13 @@ jobs:
         env:
           TASK: ${{ github.event.inputs.task || 'deploy' }}
         run: |
-          [[ "$TASK" =~ ^(smoke|plan|deploy|evals|evals:[a-z0-9_,]+|load_docs|deploy_app|native_eval|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
+          [[ "$TASK" =~ ^(smoke|plan|deploy|evals|evals:[a-z0-9_,]+|load_docs|deploy_app|native_eval|ops_demo|report:[a-z_,]+)$ ]] || { echo "invalid task"; exit 1; }
           case "$TASK" in
             smoke)  python -m kompass.smoke ;;
             plan)   python -m kompass.deploy --dry-run ;;
             deploy) python -m kompass.deploy ;;
             evals)  python -m kompass.evals ;;
+            ops_demo) python -m kompass.ops_demo ;;
             evals:*) KOMPASS_EVAL_VERBOSE=1 python -m kompass.evals --only "${TASK#evals:}" ;;
             load_docs) DOCS_GIT_SHA="$(git -C slussen-src rev-parse HEAD)" python -m kompass.load_docs slussen-src slussen ;;
             deploy_app) python -m kompass.deploy_app ;;
