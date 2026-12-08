@@ -6,7 +6,22 @@
 2. Ask: *"Why are Norte customers unhappy with deliveries? Show what they say."*
 3. Run as `ANALYST_NORTE` after `snowflake/setup/01_people_access.sql`: the answer covers Norte only.
 
-## Claude Desktop (or any MCP client) over the managed MCP server
+## Claude (recommended): OAuth sign-in, no token
+
+Tested 2026-12-08: Claude signed in with Snowflake OAuth as `ANALYST_NORTE` and answered the Norte
+delivery question with figures and quotes, Norte only.
+
+1. Run [snowflake/setup/04_mcp_oauth.sql](../snowflake/setup/04_mcp_oauth.sql) as ACCOUNTADMIN.
+2. Claude → Settings → Plugins → add a custom connector. Server URL: the endpoint below (host in
+   lowercase, with `https://`). Claude detects OAuth; choose "Your own OAuth client" and paste the
+   client ID and secret.
+3. Connect and sign in. The session runs as your **default role**: it must have USAGE on
+   `KOMPASS_MCP` (the setup file sets `ANALYST_NORTE`). With a role that has none, sign-in succeeds
+   and the connection then fails.
+
+Refresh tokens last one day, so access lapses on its own after a demo.
+
+## Any MCP client with a short-lived token (fallback)
 
 Endpoint: your account URL (Snowsight → your name → Account → copy the account URL; use hyphens, never underscores, in its host) followed by the MCP path:
 
