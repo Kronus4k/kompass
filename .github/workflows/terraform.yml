@@ -1,0 +1,87 @@
+name: terraform
+
+# Plan on every pull request that touches infra/terraform; plan or apply by hand on main.
+# AWS (state in S3) through GitHub OIDC and the kompass-terraform-plan role: no stored AWS keys.
+# Snowflake through SVC_KOMPASS key-pair secrets, as KOMPASS_DEPLOYER.
+on:
+  pull_request:
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "plan or apply (apply only from main)"
+        required: true
+        default: plan
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      AWS_REGION: eu-north-1
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: KOMPASS_DEPLOYER
+      SNOWFLAKE_WAREHOUSE: TRANSFORM_WH
+      SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Terraform 1.11.4 (checksum verified)
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://releases.hashicorp.com/terraform/1.11.4
+          curl -sSfLO "$base/terraform_1.11.4_linux_amd64.zip"
+          curl -sSfLO "$base/terraform_1.11.4_SHA256SUMS"
+          grep linux_amd64.zip terraform_1.11.4_SHA256SUMS | sha256sum -c -
+          unzip -q terraform_1.11.4_linux_amd64.zip -d bin
+          echo "$PWD/bin" >> "$GITHUB_PATH"
+      - name: AWS credentials from GitHub OIDC (no stored keys)
+        env:
+          ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          token=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          creds=$(aws sts assume-role-with-web-identity --role-arn "$ROLE_ARN" \
+            --role-session-name "kompass-${GITHUB_RUN_ID}" --web-identity-token "$token" \
+            --duration-seconds 3600 --query Credentials --output json)
+          for k in AccessKeyId:AWS_ACCESS_KEY_ID SecretAccessKey:AWS_SECRET_ACCESS_KEY SessionToken:AWS_SESSION_TOKEN; do
+            v=$(jq -r ".${k%%:*}" <<<"$creds"); echo "::add-mask::$v"; echo "${k##*:}=$v" >> "$GITHUB_ENV"
+          done
+      - name: Snowflake key and account names
+        env:
+          KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/rsa_key.p8"
+          echo "TF_VAR_snowflake_private_key_path=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
+          acct=$(echo "$ACCOUNT" | tr -d '[:space:]')
+          echo "SNOWFLAKE_ORGANIZATION_NAME=${acct%%-*}" >> "$GITHUB_ENV"
+          echo "SNOWFLAKE_ACCOUNT_NAME=${acct#*-}" >> "$GITHUB_ENV"
+      - name: Init
+        env:
+          BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+        run: terraform init -input=false -backend-config="bucket=$BUCKET"
+      - run: terraform fmt -check
+      - run: terraform validate
+      - name: Plan
+        run: terraform plan -input=false -no-color -lock-timeout=60s -out=tfplan
+      - name: Apply (main, by hand only)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply' && github.ref == 'refs/heads/main'
+        run: terraform apply -input=false -no-color tfplan
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/rsa_key.p8"
