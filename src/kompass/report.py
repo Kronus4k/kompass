@@ -83,6 +83,8 @@ REPORTS = {
         SELECT table_schema, table_name, table_type, row_count
         FROM KOMPASS_DB.INFORMATION_SCHEMA.TABLES
         WHERE table_schema <> 'INFORMATION_SCHEMA' ORDER BY 1, 2""",
+    "github_check": "CALL KOMPASS_DB.OPS.CHECK_GITHUB_ACCESS()",
+    "agent_actions": "SELECT * FROM KOMPASS_DB.OPS.AGENT_ACTIONS ORDER BY action_at DESC LIMIT 20",
 }
 
 
