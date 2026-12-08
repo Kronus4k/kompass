@@ -11,6 +11,14 @@ variable "github_repo" {
   default = "Kronus4k/kompass"
 }
 
+# GitHub now puts immutable owner and repository IDs in the OIDC subject
+# (repo:<owner>@<owner_id>/<repo>@<repo_id>:...). Both forms are accepted, each matched exactly,
+# so a renamed or re-created repository with the same name cannot assume the role.
+variable "github_repo_with_ids" {
+  type    = string
+  default = "Kronus4k@92534408/kompass@1475997387"
+}
+
 data "aws_caller_identity" "current" {}
 data "aws_partition" "current" {}
 
@@ -34,12 +42,14 @@ data "aws_iam_policy_document" "trust" {
     }
     # Only pull requests and main of this one repository.
     condition {
-      test     = "StringLike"
+      test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${var.github_repo}:pull_request",
-        "repo:${var.github_repo}:ref:refs/heads/main",
-      ]
+      values = flatten([
+        for r in [var.github_repo, var.github_repo_with_ids] : [
+          "repo:${r}:pull_request",
+          "repo:${r}:ref:refs/heads/main",
+        ]
+      ])
     }
   }
 }
