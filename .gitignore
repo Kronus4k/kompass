@@ -15,3 +15,9 @@ build/
 *.egg-info/
 # Eval run outputs (results go to KOMPASS_DB.OPS)
 evals/runs/
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
+!*.tfvars.example
