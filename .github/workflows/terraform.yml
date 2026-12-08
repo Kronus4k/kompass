@@ -54,6 +54,9 @@ jobs:
         run: |
           token=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          # Claims only (no signature): shows which subject the role's trust policy must accept.
+          cut -d. -f2 <<<"$token" | tr '_-' '/+' | base64 -d 2>/dev/null | jq -c '{sub, aud, iss}' || true
+          echo "role secret shape: $(sed -E 's/[0-9]{12}/<account>/' <<<"$ROLE_ARN")"
           creds=$(aws sts assume-role-with-web-identity --role-arn "$ROLE_ARN" \
             --role-session-name "kompass-${GITHUB_RUN_ID}" --web-identity-token "$token" \
             --duration-seconds 3600 --query Credentials --output json)
