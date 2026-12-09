@@ -23,13 +23,13 @@ else:
     st.subheader("Pass rate per run")
     st.line_chart(runs.set_index("RUN_AT")["PASS_RATE"])
     st.subheader("Runs")
-    st.dataframe(runs.sort_values("RUN_AT", ascending=False), hide_index=True, use_container_width=True)
+    st.dataframe(runs.sort_values("RUN_AT", ascending=False), use_container_width=True)
 
 st.subheader("Latest result per case")
 cases = session.sql(
     "SELECT case_id, kind, passed, score, latency_s, run_at FROM KOMPASS_DB.OPS.V_EVAL_CASE_HISTORY "
     "WHERE is_latest ORDER BY passed, kind, case_id").to_pandas()
-st.dataframe(cases, hide_index=True, use_container_width=True)
+st.dataframe(cases, use_container_width=True)
 
 st.subheader("Kompass AI function credits per day")
 cost = session.sql(
