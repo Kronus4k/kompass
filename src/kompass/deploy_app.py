@@ -22,6 +22,9 @@ def main() -> int:
         query(conn, "CREATE OR REPLACE STREAMLIT KOMPASS_DB.OPS.KOMPASS_MONITOR "
                     "FROM '@KOMPASS_DB.OPS.APP_STAGE/monitor' MAIN_FILE = 'streamlit_app.py' "
                     "QUERY_WAREHOUSE = BI_WH TITLE = 'Kompass monitoring' "
+                    # Pinned: new apps default to the container runtime (PyPI, compute pool),
+                    # which a trial account without external access cannot install.
+                    "RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME' "
                     "COMMENT = 'Eval results over time and AI cost (KOMPASS_DB.OPS views)'")
         for role in PEOPLE:
             query(conn, f"GRANT USAGE ON SCHEMA KOMPASS_DB.OPS TO ROLE {role}")
