@@ -12,6 +12,10 @@ It runs on Snowflake (Cortex AI, Cortex Search, Cortex Agents, an MCP server) an
 
 ## 60-second tour
 
+![Slussen moves the Olist store's data to Power BI dashboards; Kompass reads reviews, orders and the same metrics from it and turns them into AI answers in Claude or Snowflake, checked by 25 automated tests](docs/images/platform_flow.png)
+
+*Where Kompass sits: the Olist data platform ([Slussen](https://github.com/Kronus4k/slussen)) carries the store's data to dashboards; Kompass reads from it, never changes it, and turns it into answers people can trust.*
+
 - **Same number, three tools.** Asked for Norte's GMV in the analysis window, the Kompass agent answers **409,522.85**, the figure Cortex Analyst and Power BI return in the Olist sales reports, to the cent. → [Evals](#evals)
 - **Isolation is a grant, not a filter.** One search service and one agent per market; an `ANALYST_NORTE` session is refused the Sudeste agent and the Sudeste search service. → [Access and safety](#access-and-safety)
 - **Cost known before it is spent.** A 500-review sample measured 0.79 AI credits; the gate projected 67 credits for all 42,182 reviews, over the 10-credit ceiling, so Kompass analyses a weighted, stratified sample instead: 7.97 credits. → [Cost](#cost)

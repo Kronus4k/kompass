@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><marker id="ag" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5.5 L0,11 z" fill="#9AA5B1"/></marker><marker id="ak" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5.5 L0,11 z" fill="#1D6FA3"/></marker></defs>
+<rect width="1400" height="760" fill="white"/>
+<text x="40" y="56" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#0B2545" font-weight="bold" text-anchor="start" letter-spacing="0">Slussen moves the store's data to dashboards; Kompass turns it into trusted AI answers</text>
+<text x="40" y="86" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">A real business case: Olist, a Brazilian e-commerce marketplace. From raw store files to an answer someone can act on.</text>
+<line x1="40" y1="104" x2="1360" y2="104" stroke="#0B2545" stroke-width="2"/>
+<text x="40" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">SOURCE</text>
+<line x1="40" y1="144" x2="230" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="266" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">INGEST AND CHECK</text>
+<line x1="266" y1="144" x2="456" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="492" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">STORE</text>
+<line x1="492" y1="144" x2="682" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="718" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">MODEL</text>
+<line x1="718" y1="144" x2="908" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="944" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">SERVE</text>
+<line x1="944" y1="144" x2="1134" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="1170" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="1">END RESULT</text>
+<line x1="1170" y1="144" x2="1360" y2="144" stroke="#CBD2D9" stroke-width="1"/>
+<text x="40" y="176" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0.5">SLUSSEN  ·  DATA PLATFORM (FOUNDATION)</text>
+<rect x="40" y="190" width="190" height="118" fill="#F0F2F5"/>
+<text x="54" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2933" font-weight="bold" text-anchor="start" letter-spacing="0">Olist store data</text>
+<text x="54" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">orders, payments,</text>
+<text x="54" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">reviews, daily files</text>
+<text x="54" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">AWS S3 landing</text>
+<line x1="232" y1="249.0" x2="263" y2="249.0" stroke="#9AA5B1" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="266" y="190" width="190" height="118" fill="#F0F2F5"/>
+<text x="280" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2933" font-weight="bold" text-anchor="start" letter-spacing="0">Data contracts</text>
+<text x="280" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">every file checked;</text>
+<text x="280" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">bad batches quarantined</text>
+<text x="280" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">Airflow, contracts</text>
+<line x1="458" y1="249.0" x2="489" y2="249.0" stroke="#9AA5B1" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="492" y="190" width="190" height="118" fill="#F0F2F5"/>
+<text x="506" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2933" font-weight="bold" text-anchor="start" letter-spacing="0">Bronze, Silver</text>
+<text x="506" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">loaded as delivered,</text>
+<text x="506" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">then cleaned</text>
+<text x="506" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">Snowpipe, Snowflake</text>
+<line x1="684" y1="249.0" x2="715" y2="249.0" stroke="#9AA5B1" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="718" y="190" width="190" height="118" fill="#F0F2F5"/>
+<text x="732" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2933" font-weight="bold" text-anchor="start" letter-spacing="0">Gold</text>
+<text x="732" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">star schema: orders,</text>
+<text x="732" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">GMV, retention</text>
+<text x="732" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">row access by market</text>
+<line x1="910" y1="249.0" x2="941" y2="249.0" stroke="#9AA5B1" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="944" y="190" width="190" height="118" fill="#F0F2F5"/>
+<text x="958" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2933" font-weight="bold" text-anchor="start" letter-spacing="0">Semantic layer</text>
+<text x="958" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">agreed business</text>
+<text x="958" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">metrics</text>
+<text x="958" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">Cortex Analyst</text>
+<line x1="1136" y1="249.0" x2="1167" y2="249.0" stroke="#9AA5B1" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="1170" y="190" width="190" height="118" fill="#5B6B7C"/>
+<text x="1184" y="218" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#FFFFFF" font-weight="bold" text-anchor="start" letter-spacing="0">Dashboards</text>
+<text x="1184" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#E4E7EB" font-weight="normal" text-anchor="start" letter-spacing="0">sales, delivery and</text>
+<text x="1184" y="257" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#E4E7EB" font-weight="normal" text-anchor="start" letter-spacing="0">retention by market</text>
+<text x="1184" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#E4E7EB" font-weight="bold" text-anchor="start" letter-spacing="0">Power BI</text>
+<rect x="474" y="374" width="904" height="208" fill="#E8F1F8"/>
+<text x="1360" y="404" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1D6FA3" font-weight="bold" text-anchor="end" letter-spacing="0.5">KOMPASS  ·  AI LAYER</text>
+<rect x="492" y="420" width="190" height="138" fill="#FFFFFF" stroke="#1D6FA3" stroke-width="1.2"/>
+<rect x="492" y="420" width="190" height="5" fill="#1D6FA3"/>
+<text x="506" y="452" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0B2545" font-weight="bold" text-anchor="start" letter-spacing="0">AI reads reviews</text>
+<text x="506" y="476" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">translate, remove</text>
+<text x="506" y="495" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">personal details, tag</text>
+<text x="506" y="514" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">the complaint type</text>
+<text x="506" y="544" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">Cortex AI functions</text>
+<line x1="684" y1="489.0" x2="715" y2="489.0" stroke="#1D6FA3" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="718" y="420" width="190" height="138" fill="#FFFFFF" stroke="#1D6FA3" stroke-width="1.2"/>
+<rect x="718" y="420" width="190" height="5" fill="#1D6FA3"/>
+<text x="732" y="452" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0B2545" font-weight="bold" text-anchor="start" letter-spacing="0">Ready to search</text>
+<text x="732" y="476" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">reviews by meaning,</text>
+<text x="732" y="495" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">with weights per</text>
+<text x="732" y="514" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">market</text>
+<text x="732" y="544" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">Cortex Search</text>
+<line x1="910" y1="489.0" x2="941" y2="489.0" stroke="#1D6FA3" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="944" y="420" width="190" height="138" fill="#FFFFFF" stroke="#1D6FA3" stroke-width="1.2"/>
+<rect x="944" y="420" width="190" height="5" fill="#1D6FA3"/>
+<text x="958" y="452" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0B2545" font-weight="bold" text-anchor="start" letter-spacing="0">AI assistants</text>
+<text x="958" y="476" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">one per region:</text>
+<text x="958" y="495" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">numbers first, then</text>
+<text x="958" y="514" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2933" font-weight="normal" text-anchor="start" letter-spacing="0">customer quotes</text>
+<text x="958" y="544" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">Cortex Agents</text>
+<line x1="1136" y1="489.0" x2="1167" y2="489.0" stroke="#1D6FA3" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="1170" y="420" width="190" height="138" fill="#0B2545" stroke="#1D6FA3" stroke-width="1.2"/>
+<rect x="1170" y="420" width="190" height="5" fill="#1D6FA3"/>
+<text x="1184" y="452" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start" letter-spacing="0">Answers people trust</text>
+<text x="1184" y="476" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#C9D6E3" font-weight="normal" text-anchor="start" letter-spacing="0">in Claude or Snowflake,</text>
+<text x="1184" y="495" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#C9D6E3" font-weight="normal" text-anchor="start" letter-spacing="0">signed in, own region</text>
+<text x="1184" y="514" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#C9D6E3" font-weight="normal" text-anchor="start" letter-spacing="0">only</text>
+<text x="1184" y="544" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#FFFFFF" font-weight="bold" text-anchor="start" letter-spacing="0">MCP server, OAuth</text>
+<line x1="587.0" y1="310" x2="587.0" y2="416" stroke="#1D6FA3" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="593.0" y="330" width="61.800000000000004" height="20" fill="white"/>
+<text x="598.0" y="344" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">reviews</text>
+<line x1="813.0" y1="310" x2="813.0" y2="416" stroke="#1D6FA3" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="819.0" y="330" width="91.4" height="20" fill="white"/>
+<text x="824.0" y="344" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">orders, GMV</text>
+<line x1="1039.0" y1="310" x2="1039.0" y2="416" stroke="#1D6FA3" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="1045.0" y="330" width="98.80000000000001" height="20" fill="white"/>
+<text x="1050.0" y="344" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1D6FA3" font-weight="bold" text-anchor="start" letter-spacing="0">same metrics</text>
+<text x="40" y="378" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">Kompass only reads from the platform:</text>
+<text x="40" y="397" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">it never changes Slussen's data.</text>
+<rect x="474" y="610" width="904" height="62" fill="#0B2545"/>
+<text x="492" y="636" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="start" letter-spacing="0">Checked on every change</text>
+<text x="492" y="658" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#C9D6E3" font-weight="normal" text-anchor="start" letter-spacing="0">25 automated tests: numbers match the dashboards, right reviews found, no made-up quotes, attacks ignored</text>
+<text x="40" y="636" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#52606D" font-weight="bold" text-anchor="start" letter-spacing="0">Same numbers on both paths:</text>
+<text x="40" y="656" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">Norte GMV R$409,522.85 in Power BI,</text>
+<text x="40" y="674" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">Cortex Analyst and the Kompass agent</text>
+<text x="40" y="740" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="normal" text-anchor="start" letter-spacing="0">Source: Slussen and Kompass repositories (github.com/Kronus4k). Grey: data platform; blue: Kompass AI layer.</text>
+</svg>
