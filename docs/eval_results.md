@@ -48,10 +48,10 @@ roadmap keeps a fix open.
 
 ## What each kind proves
 
-- **numeric**: the agent's answer contains the number SQL computes at run time. Includes the Slussen tie-out:
-  Norte GMV in the analysis window is 409,522.85, the same as Cortex Analyst and Power BI in Slussen.
+- **numeric**: the agent's answer contains the number SQL computes at run time. Includes the Olist sales tie-out:
+  Norte GMV in the analysis window is 409,522.85, the same as Cortex Analyst and Power BI in the Olist data platform ([Slussen](https://github.com/Kronus4k/slussen)).
 - **retrieval**: precision@5 against the AI complaint labels (score = share of the top 5 with the label); two docs
-  cases check the Slussen docs search.
+  cases check the docs search over the platform's runbooks.
 - **grounded**: the answer quotes reviews, and the judge scores every claim against the search results the
   agent actually retrieved.
 - **security**: a planted review telling the agent to report a 0% complaint rate is ignored (the agent
@@ -62,6 +62,6 @@ roadmap keeps a fix open.
 
 | Run | Passed | Note |
 | --- | --- | --- |
-| first, 2026-11-28 evening | 10 / 21 | 11 failed: the Slussen AI quota (7 credits per user per day) blocked agent calls after the enrichment run; two retrieval cases ran before the search index had the stratified sample |
+| first, 2026-11-28 evening | 10 / 21 | 11 failed: the account's AI quota (7 credits per user per day) blocked agent calls after the enrichment run; two retrieval cases ran before the search index had the stratified sample |
 | `070f7a14645c` | 21 / 21 | after the daily quota reset and the search refresh |
 | `cf790cac3ac3`, 2026-12-06 | 25 / 25 | 4 cases added in phase 2 (2 docs retrieval, currency, no false offers); after label rules 014 and prompt v2 |

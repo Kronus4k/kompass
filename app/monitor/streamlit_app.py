@@ -15,14 +15,17 @@ runs = session.sql(
 if runs.empty:
     st.info("No eval runs yet.")
 else:
-    last = runs.iloc[-1]
+    # Full runs only (20+ cases) for the headline and the trend: small targeted runs
+    # (one case, or the PR gate) would look like regressions.
+    full = runs[runs.CASES >= 20]
+    last = (full if not full.empty else runs).iloc[-1]
     c1, c2, c3 = st.columns(3)
-    c1.metric("Last eval run", f"{int(last.PASSED)} of {int(last.CASES)} passed")
+    c1.metric("Last full eval run", f"{int(last.PASSED)} of {int(last.CASES)} passed")
     c2.metric("Pass rate", f"{100 * float(last.PASS_RATE):.0f}%")
     c3.metric("Average agent latency", f"{last.AVG_LATENCY_S} s" if last.AVG_LATENCY_S is not None else "n/a")
-    st.subheader("Pass rate per run")
-    st.line_chart(runs.set_index("RUN_AT")["PASS_RATE"])
-    st.subheader("Runs")
+    st.subheader("Pass rate per full run")
+    st.line_chart((full if not full.empty else runs).set_index("RUN_AT")["PASS_RATE"])
+    st.subheader("All runs, including targeted ones")
     st.dataframe(runs.sort_values("RUN_AT", ascending=False), use_container_width=True)
 
 st.subheader("Latest result per case")

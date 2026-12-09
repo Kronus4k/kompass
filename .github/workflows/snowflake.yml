@@ -1,4 +1,5 @@
 name: Snowflake
+run-name: "Snowflake · ${{ inputs.task || 'deploy' }}"
 
 # smoke: read-only checks (role, region, features, Slussen reads). deploy: apply snowflake/deploy.
 # report:<name>: read-only reports from src/kompass/report.py.

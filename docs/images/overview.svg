@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="515" viewBox="0 0 1200 515">
+<rect width="1200" height="515" fill="white"/>
+<text x="40" y="58" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#0B2545" font-weight="bold" text-anchor="start">Kompass turns customer reviews into trusted answers, in five steps</text>
+<text x="40" y="88" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#52606D" font-weight="normal" text-anchor="start">A real business case: customer reviews from Olist, a Brazilian e-commerce marketplace</text>
+<line x1="40" y1="108" x2="1160" y2="108" stroke="#0B2545" stroke-width="2"/>
+<rect x="40" y="150" width="200" height="172" fill="#F5F7FA"/>
+<rect x="40" y="150" width="200" height="4" fill="#1D6FA3"/>
+<text x="58" y="192" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#1D6FA3" font-weight="bold" text-anchor="start">1</text>
+<text x="58" y="228" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2933" font-weight="bold" text-anchor="start">Real store data</text>
+<text x="58" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">99,000 reviews, orders</text>
+<text x="58" y="276" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">and sales from Olist, a</text>
+<text x="58" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">Brazilian online store</text>
+<rect x="40" y="332" width="200" height="32" fill="#E8F1F8"/>
+<text x="140.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="middle">Snowflake tables</text>
+<path d="M249.0,226.0 L260.0,236.0 L249.0,246.0" fill="none" stroke="#0B2545" stroke-width="2.5"/>
+<rect x="270" y="150" width="200" height="172" fill="#F5F7FA"/>
+<rect x="270" y="150" width="200" height="4" fill="#1D6FA3"/>
+<text x="288" y="192" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#1D6FA3" font-weight="bold" text-anchor="start">2</text>
+<text x="288" y="228" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2933" font-weight="bold" text-anchor="start">AI reads the reviews</text>
+<text x="288" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">translates them, removes</text>
+<text x="288" y="276" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">personal details, tags</text>
+<text x="288" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">the type of complaint</text>
+<rect x="270" y="332" width="200" height="32" fill="#E8F1F8"/>
+<text x="370.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="middle">Cortex AI functions</text>
+<path d="M479.0,226.0 L490.0,236.0 L479.0,246.0" fill="none" stroke="#0B2545" stroke-width="2.5"/>
+<rect x="500" y="150" width="200" height="172" fill="#F5F7FA"/>
+<rect x="500" y="150" width="200" height="4" fill="#1D6FA3"/>
+<text x="518" y="192" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#1D6FA3" font-weight="bold" text-anchor="start">3</text>
+<text x="518" y="228" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2933" font-weight="bold" text-anchor="start">Ready to search</text>
+<text x="518" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">reviews you can search</text>
+<text x="518" y="276" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">by meaning, and agreed</text>
+<text x="518" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">business metrics</text>
+<rect x="500" y="332" width="200" height="32" fill="#E8F1F8"/>
+<text x="600.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="middle">Cortex Search + Analyst</text>
+<path d="M709.0,226.0 L720.0,236.0 L709.0,246.0" fill="none" stroke="#0B2545" stroke-width="2.5"/>
+<rect x="730" y="150" width="200" height="172" fill="#F5F7FA"/>
+<rect x="730" y="150" width="200" height="4" fill="#1D6FA3"/>
+<text x="748" y="192" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#1D6FA3" font-weight="bold" text-anchor="start">4</text>
+<text x="748" y="228" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2933" font-weight="bold" text-anchor="start">AI assistants</text>
+<text x="748" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">one per region; answer</text>
+<text x="748" y="276" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">with numbers first,</text>
+<text x="748" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#52606D" font-weight="normal" text-anchor="start">then customer quotes</text>
+<rect x="730" y="332" width="200" height="32" fill="#E8F1F8"/>
+<text x="830.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="middle">Cortex Agents</text>
+<path d="M939.0,226.0 L950.0,236.0 L939.0,246.0" fill="none" stroke="#0B2545" stroke-width="2.5"/>
+<rect x="960" y="150" width="200" height="172" fill="#0B2545"/>
+<rect x="960" y="150" width="200" height="4" fill="#1D6FA3"/>
+<text x="978" y="192" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="white" font-weight="bold" text-anchor="start">5</text>
+<text x="978" y="228" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="white" font-weight="bold" text-anchor="start">People ask questions</text>
+<text x="978" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#C9D6E3" font-weight="normal" text-anchor="start">in Claude or Snowflake,</text>
+<text x="978" y="276" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#C9D6E3" font-weight="normal" text-anchor="start">signed in, and see only</text>
+<text x="978" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#C9D6E3" font-weight="normal" text-anchor="start">their own region</text>
+<rect x="960" y="332" width="200" height="32" fill="#E8F1F8"/>
+<text x="1060.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="middle">MCP server, OAuth</text>
+<rect x="40" y="388" width="1120" height="58" fill="#E8F1F8"/>
+<rect x="40" y="388" width="4" height="58" fill="#1D6FA3"/>
+<text x="62" y="413" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0B2545" font-weight="bold" text-anchor="start">Checked on every change</text>
+<text x="62" y="434" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1F2933" font-weight="normal" text-anchor="start">25 automated tests (numbers match, right reviews found, no made-up quotes, attacks ignored)  ·  access by role  ·  AI cost limit before every run</text>
+<text x="40" y="493" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52606D" font-weight="normal" text-anchor="start">Source: Kompass repository. Detailed architecture under How it works.</text>
+</svg>

@@ -307,6 +307,10 @@ def main(argv: list[str]) -> int:
                 cm.__exit__(None, None, None)
 
         print("\n" + scorecard(results))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:  # shows on the run's Summary page in GitHub Actions
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write("## Kompass evals\n\n" + scorecard(results) + "\n")
         if "--no-write" not in argv:
             run_id = uuid.uuid4().hex[:12]
             query(owner, RESULTS_DDL)

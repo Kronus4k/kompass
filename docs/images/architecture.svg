@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Arial, Helvetica, sans-serif">
-<title>Kompass architecture: Slussen data, AI enrichment, per-market search, semantic views, agents and MCP, with evals and governance</title>
+<title>Kompass architecture: Olist data, AI enrichment, per-market search, semantic views, agents and MCP, with evals and governance</title>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker></defs>
 <rect width="1200" height="660" fill="#FFFFFF"/>
 <text x="40" y="48" font-size="22" font-weight="700" fill="#0B2545">Kompass turns 99,205 customer reviews into tested, market-isolated answers</text>
-<text x="40" y="74" font-size="13" fill="#52606D">Architecture on Snowflake. Slussen data is read only; everything Kompass builds lives in KOMPASS_DB.</text>
-<text x="40" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">1  SOURCE: SLUSSEN (READ ONLY)</text>
+<text x="40" y="74" font-size="13" fill="#52606D">A real business case: Olist, a Brazilian e-commerce marketplace. Source data is read only; everything Kompass builds lives in KOMPASS_DB.</text>
+<text x="40" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">1  SOURCE: OLIST DATA (READ ONLY)</text>
 <line x1="40" y1="132" x2="290" y2="132" stroke="#0B2545" stroke-width="1.5"/>
 <text x="330" y="122" font-size="12" font-weight="700" fill="#0B2545" letter-spacing="0.4">2  PREPARE</text>
 <line x1="330" y1="132" x2="580" y2="132" stroke="#0B2545" stroke-width="1.5"/>
@@ -14,13 +14,13 @@
 <line x1="910" y1="132" x2="1160" y2="132" stroke="#0B2545" stroke-width="1.5"/>
 <rect x="40" y="150" width="250" height="124" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="40" y="150" width="4" height="124" fill="#52606D"/>
-<text x="58" y="180" font-size="14" font-weight="700" fill="#1F2933">Bronze reviews</text>
+<text x="58" y="180" font-size="14" font-weight="700" fill="#1F2933">Olist reviews</text>
 <text x="58" y="206" font-size="12" fill="#52606D">99,224 rows, Portuguese</text>
 <text x="58" y="226" font-size="12" fill="#52606D">contract-gated, loaded by</text>
 <text x="58" y="246" font-size="12" fill="#52606D">Snowpipe</text>
 <rect x="40" y="312" width="250" height="124" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="40" y="312" width="4" height="124" fill="#52606D"/>
-<text x="58" y="342" font-size="14" font-weight="700" fill="#1F2933">Gold star schema</text>
+<text x="58" y="342" font-size="14" font-weight="700" fill="#1F2933">Olist sales (star schema)</text>
 <text x="58" y="368" font-size="12" fill="#52606D">orders, GMV, retention</text>
 <text x="58" y="388" font-size="12" fill="#52606D">SV_COMMERCIAL semantic view</text>
 <text x="58" y="408" font-size="12" fill="#52606D">RAP_MARKET row access</text>
@@ -40,26 +40,26 @@
 <rect x="620" y="150" width="4" height="124" fill="#1D6FA3"/>
 <text x="638" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Search x 6</text>
 <text x="638" y="206" font-size="12" fill="#52606D">5 review services, one per market</text>
-<text x="638" y="226" font-size="12" fill="#52606D">+ docs search over Slussen</text>
+<text x="638" y="226" font-size="12" fill="#52606D">+ docs search (platform runbooks)</text>
 <text x="638" y="246" font-size="12" fill="#52606D">hybrid; isolated by grant</text>
 <rect x="620" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="620" y="312" width="4" height="124" fill="#1D6FA3"/>
 <text x="638" y="342" font-size="14" font-weight="700" fill="#1F2933">Semantic views</text>
 <text x="638" y="368" font-size="12" fill="#52606D">SV_REVIEWS: weighted metrics</text>
-<text x="638" y="388" font-size="12" fill="#52606D">SV_COMMERCIAL from Slussen</text>
+<text x="638" y="388" font-size="12" fill="#52606D">SV_COMMERCIAL (Olist sales)</text>
 <text x="638" y="408" font-size="12" fill="#52606D">Cortex Analyst runs as caller</text>
 <rect x="910" y="150" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="910" y="150" width="4" height="124" fill="#1D6FA3"/>
-<text x="928" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Agents x 6</text>
+<text x="928" y="180" font-size="14" font-weight="700" fill="#1F2933">Cortex Agents x 7</text>
 <text x="928" y="206" font-size="12" fill="#52606D">one per market + all markets</text>
-<text x="928" y="226" font-size="12" fill="#52606D">numbers first, quotes second</text>
+<text x="928" y="226" font-size="12" fill="#52606D">+ ops agent: files GitHub issues</text>
 <text x="928" y="246" font-size="12" fill="#52606D">review text treated as data</text>
 <rect x="910" y="312" width="250" height="124" fill="#FFFFFF" stroke="#CBD2D9"/>
 <rect x="910" y="312" width="4" height="124" fill="#1D6FA3"/>
 <text x="928" y="342" font-size="14" font-weight="700" fill="#1F2933">MCP server</text>
 <text x="928" y="368" font-size="12" fill="#52606D">agents only, no SQL tool</text>
-<text x="928" y="388" font-size="12" fill="#52606D">clients: Claude Desktop,</text>
-<text x="928" y="408" font-size="12" fill="#52606D">VS Code</text>
+<text x="928" y="388" font-size="12" fill="#52606D">Claude signs in with OAuth</text>
+<text x="928" y="408" font-size="12" fill="#52606D">the role decides the tools</text>
 <path d="M290 212 L328 212" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
 <path d="M290 374 L328 374" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
 <path d="M455 274 L455 310" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#arr)"/>
@@ -71,16 +71,16 @@
 <rect x="40" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="40" y="476" width="4" height="112" fill="#0B2545"/>
 <text x="58" y="506" font-size="14" font-weight="700" fill="#1F2933">Evals: 25 of 25 pass</text>
-<text x="58" y="532" font-size="12" fill="#52606D">numeric 6/6 (Norte GMV ties out to Slussen: 409,522.85)</text>
+<text x="58" y="532" font-size="12" fill="#52606D">numeric 6/6 (Norte GMV ties out to the sales reports: 409,522.85)</text>
 <text x="58" y="552" font-size="12" fill="#52606D">retrieval 8/8, grounded 4/4 (LLM judge), security 7/7</text>
 <text x="58" y="572" font-size="12" fill="#52606D">PR gate in GitHub Actions; trends in a Streamlit app</text>
 <rect x="620" y="476" width="540" height="112" fill="#F5F7FA" stroke="#CBD2D9"/>
 <rect x="620" y="476" width="4" height="112" fill="#0B2545"/>
 <text x="638" y="506" font-size="14" font-weight="700" fill="#1F2933">Governance and cost</text>
-<text x="638" y="532" font-size="12" fill="#52606D">key-pair CI user; secrets only in GitHub</text>
+<text x="638" y="532" font-size="12" fill="#52606D">Terraform + GitHub OIDC to AWS; key-pair CI user</text>
 <text x="638" y="552" font-size="12" fill="#52606D">isolation by grant per market; RAP_MARKET on facts</text>
 <text x="638" y="572" font-size="12" fill="#52606D">AI quota and a cost gate before every paid run</text>
 <text x="40" y="632" font-size="11" fill="#52606D">Source: Kompass repository; eval run cf790cac3ac3, 6 December 2026.</text>
-<rect x="800" y="620" width="16" height="12" fill="#F5F7FA" stroke="#CBD2D9"/><rect x="800" y="620" width="3" height="12" fill="#52606D"/><text x="822" y="630" font-size="11" fill="#52606D">Slussen</text>
-<rect x="890" y="620" width="16" height="12" fill="#FFFFFF" stroke="#CBD2D9"/><rect x="890" y="620" width="3" height="12" fill="#1D6FA3"/><text x="912" y="630" font-size="11" fill="#52606D">Kompass (KOMPASS_DB)</text>
+<rect x="800" y="620" width="16" height="12" fill="#F5F7FA" stroke="#CBD2D9"/><rect x="800" y="620" width="3" height="12" fill="#52606D"/><text x="822" y="630" font-size="11" fill="#52606D">Olist data platform</text>
+<rect x="950" y="620" width="16" height="12" fill="#FFFFFF" stroke="#CBD2D9"/><rect x="950" y="620" width="3" height="12" fill="#1D6FA3"/><text x="972" y="630" font-size="11" fill="#52606D">Kompass (KOMPASS_DB)</text>
 </svg>
